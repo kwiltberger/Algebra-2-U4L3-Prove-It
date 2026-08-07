@@ -1,2498 +1,9149 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
 
-  <meta
+<head>
+
+<meta charset="UTF-8">
+
+<meta
     name="viewport"
     content="width=device-width, initial-scale=1.0"
-  >
+>
 
-  <title>Unit 4 Week 3 Prove It! — Inverse Functions</title>
+<title>
+    Unit 4 Week 3 Prove It! — Inverse Functions
+</title>
 
-  <style>
-    :root {
-      --navy: #0f2d44;
-      --blue: #2f80a8;
-      --light-blue: #eef7fb;
-      --green: #3ca65c;
-      --light-green: #eefaf1;
-      --yellow: #f2b705;
-      --light-yellow: #fff8e6;
-      --purple: #7a5fa0;
-      --light-purple: #f3eef8;
-      --red: #b53b3b;
-      --light-red: #fff0f0;
-      --gray: #d6e6ef;
-      --dark: #1f2933;
-      --muted: #5d6c75;
-      --white: #ffffff;
+
+<style>
+
+:root {
+
+    --navy:#0f2d44;
+
+    --blue:#2f80a8;
+    --light-blue:#eef7fb;
+
+    --green:#3ca65c;
+    --light-green:#eefaf1;
+
+    --yellow:#f2b705;
+    --light-yellow:#fff8e6;
+
+    --purple:#7a5fa0;
+    --light-purple:#f3eef8;
+
+    --red:#b53b3b;
+    --light-red:#fff0f0;
+
+    --gray:#d6e6ef;
+    --gray-light:#f7fafc;
+
+    --dark:#1f2933;
+    --muted:#5d6c75;
+
+    --white:#ffffff;
+
+    --shadow:
+        0 8px 20px
+        rgba(15,45,68,0.14);
+
+}
+
+
+* {
+    box-sizing:border-box;
+}
+
+
+html {
+    scroll-behavior:smooth;
+}
+
+
+body {
+
+    margin:0;
+
+    color:
+        var(--dark);
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    line-height:1.55;
+
+    background:#edf3f7;
+
+}
+
+
+button,
+input,
+textarea {
+
+    font:inherit;
+
+}
+
+
+button {
+    cursor:pointer;
+}
+
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+canvas:focus-visible {
+
+    outline:
+        4px solid
+        rgba(242,183,5,0.50);
+
+    outline-offset:3px;
+
+}
+
+
+/* =========================================================
+   PAGE / HERO
+========================================================= */
+
+.page-shell {
+
+    width:
+        min(
+            1080px,
+            calc(100% - 24px)
+        );
+
+    margin:
+        20px auto 44px;
+
+}
+
+
+.hero {
+
+    padding:28px;
+
+    color:
+        var(--white);
+
+    background:
+        var(--navy);
+
+    border-radius:14px;
+
+    box-shadow:
+        var(--shadow);
+
+}
+
+
+.hero-kicker {
+
+    margin:
+        0 0 6px;
+
+    font-size:0.9rem;
+
+    font-weight:700;
+
+    letter-spacing:0.08em;
+
+}
+
+
+.hero h1 {
+
+    margin:0;
+
+    font-size:
+        clamp(
+            2rem,
+            5vw,
+            3.1rem
+        );
+
+    line-height:1.15;
+
+}
+
+
+.hero p:last-child {
+
+    margin-bottom:0;
+
+    font-size:1.08rem;
+
+}
+
+
+/* =========================================================
+   PANELS
+========================================================= */
+
+.panel {
+
+    padding:22px;
+
+    margin-top:18px;
+
+    background:
+        var(--white);
+
+    border:
+        1px solid
+        var(--gray);
+
+    border-radius:12px;
+
+    box-shadow:
+        0 6px 16px
+        rgba(15,45,68,0.08);
+
+}
+
+
+.overview {
+
+    background:
+        var(--light-blue);
+
+    border-left:
+        6px solid
+        var(--blue);
+
+}
+
+
+.directions {
+
+    background:
+        var(--light-yellow);
+
+    border-left:
+        6px solid
+        var(--yellow);
+
+}
+
+
+.success-panel {
+
+    background:
+        var(--light-green);
+
+    border-left:
+        6px solid
+        var(--green);
+
+}
+
+
+.purple-panel {
+
+    background:
+        var(--light-purple);
+
+    border-left:
+        6px solid
+        var(--purple);
+
+}
+
+
+.goal-panel {
+
+    background:
+        var(--light-green);
+
+    border-left:
+        6px solid
+        var(--green);
+
+}
+
+
+.hidden {
+
+    display:none !important;
+
+}
+
+
+h2,
+h3,
+h4 {
+
+    color:
+        var(--navy);
+
+}
+
+
+h2 {
+    margin-top:0;
+}
+
+
+/* =========================================================
+   FORM
+========================================================= */
+
+label {
+
+    display:block;
+
+    margin-bottom:6px;
+
+    color:
+        var(--navy);
+
+    font-weight:700;
+
+}
+
+
+input[type="text"],
+textarea {
+
+    width:100%;
+
+    padding:
+        11px 12px;
+
+    color:
+        var(--dark);
+
+    background:
+        var(--white);
+
+    border:
+        2px solid
+        #b9cbd6;
+
+    border-radius:8px;
+
+}
+
+
+input[type="text"]:focus,
+textarea:focus {
+
+    border-color:
+        var(--blue);
+
+}
+
+
+textarea {
+
+    min-height:105px;
+
+    resize:vertical;
+
+}
+
+
+.form-grid {
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(
+            2,
+            minmax(0,1fr)
+        );
+
+    gap:16px;
+
+}
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.button-row {
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:10px;
+
+    margin-top:18px;
+
+}
+
+
+.primary-btn,
+.secondary-btn,
+.danger-btn {
+
+    padding:
+        11px 18px;
+
+    font-weight:700;
+
+    border-radius:8px;
+
+}
+
+
+.primary-btn {
+
+    color:
+        var(--white);
+
+    background:
+        var(--navy);
+
+    border:
+        2px solid
+        var(--navy);
+
+}
+
+
+.primary-btn:hover {
+
+    background:
+        var(--blue);
+
+    border-color:
+        var(--blue);
+
+}
+
+
+.secondary-btn {
+
+    color:
+        var(--navy);
+
+    background:
+        var(--white);
+
+    border:
+        2px solid
+        var(--navy);
+
+}
+
+
+.secondary-btn:hover {
+
+    background:
+        var(--light-blue);
+
+}
+
+
+.danger-btn {
+
+    color:
+        var(--white);
+
+    background:
+        var(--red);
+
+    border:
+        2px solid
+        var(--red);
+
+}
+
+
+/* =========================================================
+   ASSIGNMENT STATUS
+========================================================= */
+
+.assignment-id {
+
+    display:inline-block;
+
+    padding:
+        7px 10px;
+
+    color:
+        var(--white);
+
+    font-size:0.92rem;
+
+    font-weight:700;
+
+    background:
+        var(--purple);
+
+    border-radius:999px;
+
+}
+
+
+.status-grid {
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(
+            4,
+            minmax(0,1fr)
+        );
+
+    gap:10px;
+
+    margin-top:14px;
+
+}
+
+
+.status-card {
+
+    padding:10px;
+
+    text-align:center;
+
+    background:white;
+
+    border:
+        1px solid
+        var(--gray);
+
+    border-radius:8px;
+
+}
+
+
+.status-label {
+
+    display:block;
+
+    color:
+        var(--muted);
+
+    font-size:0.72rem;
+
+    font-weight:bold;
+
+    text-transform:uppercase;
+
+}
+
+
+.status-value {
+
+    display:block;
+
+    margin-top:3px;
+
+    color:
+        var(--navy);
+
+    font-weight:bold;
+
+}
+
+
+/* =========================================================
+   PROGRESS
+========================================================= */
+
+.progress-wrap {
+
+    margin-top:18px;
+
+}
+
+
+.progress-label {
+
+    display:flex;
+
+    justify-content:
+        space-between;
+
+    gap:12px;
+
+    margin-bottom:7px;
+
+    font-weight:700;
+
+}
+
+
+.progress-track {
+
+    height:14px;
+
+    overflow:hidden;
+
+    background:#dbe5eb;
+
+    border-radius:999px;
+
+}
+
+
+.progress-bar {
+
+    width:0;
+
+    height:100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--blue),
+            var(--green)
+        );
+
+    transition:
+        width 0.3s ease;
+
+}
+
+
+/* =========================================================
+   MATH / STEPS
+========================================================= */
+
+.math-box {
+
+    padding:16px;
+
+    margin:
+        14px 0;
+
+    text-align:center;
+
+    font-size:1.28rem;
+
+    background:
+        var(--gray-light);
+
+    border:
+        1px solid
+        var(--gray);
+
+    border-radius:9px;
+
+}
+
+
+.step-card {
+
+    padding:15px;
+
+    margin-top:13px;
+
+    background:
+        var(--gray-light);
+
+    border:
+        1px solid
+        var(--gray);
+
+    border-radius:9px;
+
+}
+
+
+.step-card h3 {
+    margin-top:0;
+}
+
+
+/* =========================================================
+   CHOICES
+========================================================= */
+
+.choice-grid {
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(
+            2,
+            minmax(0,1fr)
+        );
+
+    gap:12px;
+
+    margin-top:12px;
+
+}
+
+
+.choice-btn {
+
+    width:100%;
+
+    min-height:54px;
+
+    padding:12px;
+
+    color:
+        var(--navy);
+
+    font-weight:700;
+
+    background:
+        var(--white);
+
+    border:
+        2px solid
+        var(--blue);
+
+    border-radius:9px;
+
+}
+
+
+.choice-btn:hover {
+
+    color:
+        var(--white);
+
+    background:
+        var(--blue);
+
+}
+
+
+.choice-btn.selected {
+
+    color:
+        var(--white);
+
+    background:
+        var(--navy);
+
+    border-color:
+        var(--navy);
+
+}
+
+
+/* =========================================================
+   CHECK COUNTS
+========================================================= */
+
+.check-row {
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    align-items:center;
+
+    gap:12px;
+
+    margin-top:18px;
+
+}
+
+
+.check-counter {
+
+    padding:
+        9px 12px;
+
+    color:
+        var(--navy);
+
+    font-weight:bold;
+
+    background:white;
+
+    border:
+        1px solid
+        var(--gray);
+
+    border-radius:8px;
+
+}
+
+
+/* =========================================================
+   FEEDBACK
+========================================================= */
+
+.feedback {
+
+    display:none;
+
+    padding:14px;
+
+    margin-top:14px;
+
+    border-radius:8px;
+
+}
+
+
+.feedback.correct {
+
+    display:block;
+
+    background:
+        var(--light-green);
+
+    border-left:
+        6px solid
+        var(--green);
+
+}
+
+
+.feedback.incorrect {
+
+    display:block;
+
+    background:
+        var(--light-red);
+
+    border-left:
+        6px solid
+        var(--red);
+
+}
+
+
+.feedback.notice {
+
+    display:block;
+
+    background:
+        var(--light-blue);
+
+    border-left:
+        6px solid
+        var(--blue);
+
+}
+
+
+/* =========================================================
+   WHITEBOARDS
+========================================================= */
+
+.whiteboard-section {
+
+    margin-top:22px;
+
+    padding-top:18px;
+
+    border-top:
+        2px solid
+        var(--gray);
+
+}
+
+
+.whiteboard-section h3 {
+
+    margin-bottom:4px;
+
+}
+
+
+.whiteboard-help {
+
+    margin-top:0;
+
+    color:
+        var(--muted);
+
+}
+
+
+.canvas-wrap {
+
+    width:100%;
+
+    overflow:hidden;
+
+    background:white;
+
+    border:
+        2px solid
+        var(--gray);
+
+    border-radius:9px;
+
+}
+
+
+canvas.whiteboard {
+
+    display:block;
+
+    width:100%;
+
+    height:320px;
+
+    background:white;
+
+    cursor:crosshair;
+
+    touch-action:none;
+
+    user-select:none;
+
+    -webkit-user-select:none;
+
+}
+
+
+.board-controls {
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    align-items:center;
+
+    gap:8px;
+
+    margin-top:8px;
+
+}
+
+
+.board-controls label {
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:6px;
+
+    margin:0;
+
+}
+
+
+.board-controls input[type="range"] {
+
+    width:120px;
+
+}
+
+
+/* =========================================================
+   CASE FILE
+========================================================= */
+
+.evidence-grid {
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(
+            2,
+            minmax(0,1fr)
+        );
+
+    gap:14px;
+
+    margin-top:16px;
+
+}
+
+
+.evidence-card {
+
+    padding:15px;
+
+    background:
+        var(--gray-light);
+
+    border:
+        1px solid
+        var(--gray);
+
+    border-radius:9px;
+
+}
+
+
+.evidence-card h3 {
+    margin-top:0;
+}
+
+
+table {
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    background:
+        var(--white);
+
+}
+
+
+th,
+td {
+
+    padding:9px;
+
+    text-align:center;
+
+    border:
+        1px solid
+        var(--gray);
+
+}
+
+
+th {
+
+    color:
+        var(--white);
+
+    background:
+        var(--navy);
+
+}
+
+
+.graph-wrap {
+
+    overflow-x:auto;
+
+    text-align:center;
+
+}
+
+
+svg {
+
+    max-width:100%;
+
+    height:auto;
+
+    background:
+        var(--white);
+
+    border:
+        1px solid
+        var(--gray);
+
+    border-radius:9px;
+
+}
+
+
+/* =========================================================
+   REPORT
+========================================================= */
+
+.report-section {
+
+    padding:18px;
+
+    margin-top:18px;
+
+    background:white;
+
+    border:
+        1px solid
+        var(--gray);
+
+    border-radius:10px;
+
+}
+
+
+.report-section h2,
+.report-section h3 {
+
+    color:
+        var(--navy);
+
+}
+
+
+.summary-table th {
+
+    width:30%;
+
+    text-align:left;
+
+}
+
+
+.summary-table td {
+
+    text-align:left;
+
+}
+
+
+.report-response {
+
+    padding:12px;
+
+    white-space:pre-wrap;
+
+    word-break:break-word;
+
+    background:
+        var(--gray-light);
+
+    border:
+        1px solid
+        var(--gray);
+
+    border-radius:8px;
+
+}
+
+
+.question-metrics {
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:10px;
+
+    margin-bottom:16px;
+
+}
+
+
+.question-metrics > div {
+
+    flex:
+        1 1 180px;
+
+    padding:10px;
+
+    background:
+        var(--gray-light);
+
+    border:
+        1px solid
+        var(--gray);
+
+    border-radius:8px;
+
+}
+
+
+.report-board {
+
+    padding:8px;
+
+    background:white;
+
+    border:
+        1px solid
+        var(--gray);
+
+    border-radius:8px;
+
+}
+
+
+.report-board img {
+
+    display:block;
+
+    width:100%;
+
+    max-height:500px;
+
+    height:auto;
+
+    object-fit:contain;
+
+}
+
+
+.no-board {
+
+    color:
+        var(--muted);
+
+    font-style:italic;
+
+}
+
+
+.status-pill {
+
+    display:inline-block;
+
+    padding:
+        6px 10px;
+
+    color:
+        var(--navy);
+
+    font-weight:700;
+
+    background:#dcecf5;
+
+    border-radius:999px;
+
+}
+
+
+.small-note {
+
+    color:
+        var(--muted);
+
+    font-size:0.93rem;
+
+}
+
+
+/* =========================================================
+   CERTIFICATE
+========================================================= */
+
+#certificate {
+
+    padding:26px;
+
+    margin-top:28px;
+
+    background:white;
+
+    border:
+        4px solid
+        var(--navy);
+
+    border-radius:12px;
+
+}
+
+
+.certificate-seal {
+
+    text-align:center;
+
+    font-size:48px;
+
+}
+
+
+#certificate h2 {
+
+    margin-top:0;
+
+    color:
+        var(--navy);
+
+    text-align:center;
+
+    font-size:30px;
+
+}
+
+
+.certificate-title {
+
+    text-align:center;
+
+    font-size:18px;
+
+}
+
+
+/* =========================================================
+   SAVED INDICATOR
+========================================================= */
+
+.saved-indicator {
+
+    position:fixed;
+
+    right:16px;
+
+    bottom:16px;
+
+    z-index:50;
+
+    padding:
+        9px 13px;
+
+    color:white;
+
+    font-size:.88rem;
+
+    background:
+        var(--green);
+
+    border-radius:999px;
+
+    box-shadow:
+        0 4px 12px
+        rgba(15,45,68,.2);
+
+    opacity:0;
+
+    transform:
+        translateY(10px);
+
+    transition:.2s ease;
+
+    pointer-events:none;
+
+}
+
+
+.saved-indicator.show {
+
+    opacity:1;
+
+    transform:
+        translateY(0);
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (
+    max-width:760px
+) {
+
+    .form-grid,
+    .choice-grid,
+    .evidence-grid {
+
+        grid-template-columns:1fr;
+
     }
 
-    * {
-      box-sizing: border-box;
+
+    .status-grid {
+
+        grid-template-columns:
+            repeat(
+                2,
+                minmax(0,1fr)
+            );
+
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      color: var(--dark);
-      font-family: Arial, sans-serif;
-      line-height: 1.55;
-      background: #edf3f7;
-    }
-
-    button,
-    input,
-    textarea {
-      font: inherit;
-    }
-
-    button {
-      cursor: pointer;
-    }
 
     .page-shell {
-      width: min(1080px, calc(100% - 24px));
-      margin: 20px auto 44px;
+
+        width:
+            min(
+                100% - 14px,
+                1080px
+            );
+
+        margin-top:8px;
+
     }
 
-    .hero {
-      padding: 28px;
-      color: var(--white);
-      background: var(--navy);
-      border-radius: 14px;
-      box-shadow: 0 8px 20px rgba(15, 45, 68, 0.16);
+
+    .hero,
+    .panel {
+
+        padding:18px;
+
     }
 
-    .hero-kicker {
-      margin: 0 0 6px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+
+    canvas.whiteboard {
+
+        height:280px;
+
     }
 
-    .hero h1 {
-      margin: 0;
-      font-size: clamp(2rem, 5vw, 3.1rem);
-      line-height: 1.15;
+}
+
+
+/* =========================================================
+   PRINT / SAVE AS PDF
+========================================================= */
+
+@media print {
+
+    @page {
+        margin:.55in;
     }
 
-    .hero p:last-child {
-      margin-bottom: 0;
-      font-size: 1.08rem;
+
+    body {
+
+        background:
+            var(--white);
+
+        font-size:11pt;
+
     }
+
+
+    .page-shell {
+
+        width:100%;
+
+        margin:0;
+
+    }
+
+
+    .hero,
+    .no-print,
+    #welcomePanel,
+    #assignmentHeader,
+    #problemOnePanel,
+    #problemTwoPanel,
+    .saved-indicator {
+
+        display:none !important;
+
+    }
+
 
     .panel {
-      padding: 22px;
-      margin-top: 18px;
-      background: var(--white);
-      border: 1px solid var(--gray);
-      border-radius: 12px;
-      box-shadow: 0 6px 16px rgba(15, 45, 68, 0.08);
+
+        box-shadow:none;
+
     }
 
-    .overview {
-      background: var(--light-blue);
-      border-left: 6px solid var(--blue);
+
+    #summaryPanel {
+
+        display:block !important;
+
+        margin-top:0;
+
     }
 
-    .directions {
-      background: var(--light-yellow);
-      border-left: 6px solid var(--yellow);
+
+    .report-section {
+
+        break-inside:avoid;
+
     }
 
-    .success-panel {
-      background: var(--light-green);
-      border-left: 6px solid var(--green);
+
+    .report-board img {
+
+        max-height:4.5in;
+
     }
 
-    .purple-panel {
-      background: var(--light-purple);
-      border-left: 6px solid var(--purple);
+
+    #certificate {
+
+        break-before:page;
+
     }
 
-    h2,
-    h3,
-    h4 {
-      color: var(--navy);
-    }
+}
 
-    h2 {
-      margin-top: 0;
-    }
+</style>
 
-    label {
-      display: block;
-      margin-bottom: 6px;
-      color: var(--navy);
-      font-weight: 700;
-    }
-
-    input[type="text"],
-    textarea {
-      width: 100%;
-      padding: 11px 12px;
-      color: var(--dark);
-      background: var(--white);
-      border: 2px solid #b9cbd6;
-      border-radius: 8px;
-    }
-
-    input[type="text"]:focus,
-    textarea:focus {
-      border-color: var(--blue);
-      outline: 3px solid rgba(47, 128, 168, 0.15);
-    }
-
-    textarea {
-      min-height: 105px;
-      resize: vertical;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .button-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    .primary-btn,
-    .secondary-btn,
-    .danger-btn {
-      padding: 11px 18px;
-      font-weight: 700;
-      border-radius: 8px;
-    }
-
-    .primary-btn {
-      color: var(--white);
-      background: var(--navy);
-      border: 2px solid var(--navy);
-    }
-
-    .primary-btn:hover,
-    .primary-btn:focus-visible {
-      background: var(--blue);
-      border-color: var(--blue);
-      outline: none;
-    }
-
-    .secondary-btn {
-      color: var(--navy);
-      background: var(--white);
-      border: 2px solid var(--navy);
-    }
-
-    .secondary-btn:hover,
-    .secondary-btn:focus-visible {
-      background: var(--light-blue);
-      outline: none;
-    }
-
-    .danger-btn {
-      color: var(--white);
-      background: var(--red);
-      border: 2px solid var(--red);
-    }
-
-    .danger-btn:hover,
-    .danger-btn:focus-visible {
-      background: #8f2d2d;
-      border-color: #8f2d2d;
-      outline: none;
-    }
-
-    .progress-wrap {
-      margin-top: 18px;
-    }
-
-    .progress-label {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 7px;
-      font-weight: 700;
-    }
-
-    .progress-track {
-      height: 14px;
-      overflow: hidden;
-      background: #dbe5eb;
-      border-radius: 999px;
-    }
-
-    .progress-bar {
-      width: 0;
-      height: 100%;
-      background: linear-gradient(90deg, var(--blue), var(--green));
-      transition: width 0.3s ease;
-    }
-
-    .assignment-id {
-      display: inline-block;
-      padding: 7px 10px;
-      color: var(--white);
-      font-size: 0.92rem;
-      font-weight: 700;
-      background: var(--purple);
-      border-radius: 999px;
-    }
-
-    .math-box {
-      padding: 16px;
-      margin: 14px 0;
-      text-align: center;
-      font-size: 1.28rem;
-      background: #f7fafc;
-      border: 1px solid var(--gray);
-      border-radius: 9px;
-    }
-
-    .step-card {
-      padding: 15px;
-      margin-top: 13px;
-      background: #f7fafc;
-      border: 1px solid var(--gray);
-      border-radius: 9px;
-    }
-
-    .step-card h3 {
-      margin-top: 0;
-    }
-
-    .choice-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 12px;
-    }
-
-    .choice-btn {
-      width: 100%;
-      min-height: 54px;
-      padding: 12px;
-      color: var(--navy);
-      font-weight: 700;
-      background: var(--white);
-      border: 2px solid var(--blue);
-      border-radius: 9px;
-    }
-
-    .choice-btn:hover,
-    .choice-btn:focus-visible {
-      color: var(--white);
-      background: var(--blue);
-      outline: none;
-    }
-
-    .choice-btn.selected {
-      color: var(--white);
-      background: var(--navy);
-      border-color: var(--navy);
-    }
-
-    .feedback {
-      display: none;
-      padding: 14px;
-      margin-top: 14px;
-      border-radius: 8px;
-    }
-
-    .feedback.correct {
-      display: block;
-      background: var(--light-green);
-      border-left: 6px solid var(--green);
-    }
-
-    .feedback.incorrect {
-      display: block;
-      background: var(--light-red);
-      border-left: 6px solid var(--red);
-    }
-
-    .feedback.notice {
-      display: block;
-      background: var(--light-blue);
-      border-left: 6px solid var(--blue);
-    }
-
-    .evidence-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      margin-top: 16px;
-    }
-
-    .evidence-card {
-      padding: 15px;
-      background: #f7fafc;
-      border: 1px solid var(--gray);
-      border-radius: 9px;
-    }
-
-    .evidence-card h3 {
-      margin-top: 0;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      background: var(--white);
-    }
-
-    th,
-    td {
-      padding: 9px;
-      text-align: center;
-      border: 1px solid var(--gray);
-    }
-
-    th {
-      color: var(--white);
-      background: var(--navy);
-    }
-
-    .graph-wrap {
-      overflow-x: auto;
-      text-align: center;
-    }
-
-    svg {
-      max-width: 100%;
-      height: auto;
-      background: var(--white);
-      border: 1px solid var(--gray);
-      border-radius: 9px;
-    }
-
-    .summary-table th {
-      width: 30%;
-      text-align: left;
-    }
-
-    .summary-table td {
-      text-align: left;
-    }
-
-    .small-note {
-      color: var(--muted);
-      font-size: 0.93rem;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .status-pill {
-      display: inline-block;
-      padding: 6px 10px;
-      color: var(--navy);
-      font-weight: 700;
-      background: #dcecf5;
-      border-radius: 999px;
-    }
-
-    @media (max-width: 760px) {
-      .form-grid,
-      .choice-grid,
-      .evidence-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .page-shell {
-        width: min(100% - 14px, 1080px);
-        margin-top: 8px;
-      }
-
-      .hero,
-      .panel {
-        padding: 18px;
-      }
-    }
-
-    @media print {
-      body {
-        background: var(--white);
-      }
-
-      .hero,
-      .panel {
-        box-shadow: none;
-      }
-
-      .no-print,
-      .button-row,
-      #welcomePanel,
-      #assignmentHeader,
-      #problemOnePanel,
-      #problemTwoPanel {
-        display: none !important;
-      }
-
-      #summaryPanel {
-        display: block !important;
-        margin-top: 0;
-      }
-
-      .page-shell {
-        width: 100%;
-        margin: 0;
-      }
-    }
-  </style>
 </head>
 
+
 <body>
-  <main class="page-shell">
 
-    <header class="hero">
-      <p class="hero-kicker">
+
+<main class="page-shell">
+
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+
+<header class="hero">
+
+    <p class="hero-kicker">
         UNIT 4 • WEEK 3 • PROVE IT!
-      </p>
+    </p>
 
-      <h1>Inverse Functions</h1>
+    <h1>
+        Inverse Functions
+    </h1>
 
-      <p>
-        Find an inverse, analyze multiple representations, and explain your reasoning.
-      </p>
-    </header>
+    <p>
+        Find an inverse, analyze multiple representations,
+        show your work, and submit a complete PDF.
+    </p>
 
-    <!-- =========================================================
-         WELCOME / NAME ENTRY
-         ========================================================= -->
+</header>
 
-    <section id="welcomePanel" class="panel overview">
-      <h2>Begin Your Assignment</h2>
 
-      <p>
-        Enter your first and last name exactly as you normally use them for class.
+<!-- =========================================================
+     WELCOME
+========================================================= -->
+
+<section
+    id="welcomePanel"
+    class="panel overview"
+>
+
+    <h2>
+        Begin Your Assignment
+    </h2>
+
+    <p>
+        Enter your first and last name exactly as
+        you normally use them for class.
         Your name creates a unique assignment version.
-      </p>
+    </p>
 
-      <p>
-        This page always begins with a blank name screen. If you previously saved
-        work using the same first and last name on this browser, that work will be
-        restored after you select <strong>Generate My Assignment</strong>.
-      </p>
+    <p>
+        This page always begins with a blank name screen.
+        If you previously saved work using the same
+        first and last name on this browser,
+        that work will be restored after you select
+        <strong>Generate My Assignment</strong>.
+    </p>
 
-      <div class="form-grid">
+
+    <div
+        class="panel goal-panel"
+        style="
+            margin-top:16px;
+            box-shadow:none;
+        "
+    >
+
+        <h2>
+            Your Final Submission Will Include
+        </h2>
+
+        <p>
+            ☐ Every typed algebra step from Problem 1
+        </p>
+
+        <p>
+            ☐ The inverse equation selected
+        </p>
+
+        <p>
+            ☐ The inverse-value response
+        </p>
+
+        <p>
+            ☐ Problem 1 written explanation
+        </p>
+
+        <p>
+            ☐ The incorrect clue selected in Problem 2
+        </p>
+
+        <p>
+            ☐ The correction selected
+        </p>
+
+        <p>
+            ☐ Problem 2 written explanation
+        </p>
+
+        <p>
+            ☐ Whiteboard work for both problems
+        </p>
+
+        <p>
+            ☐ Checks used for each problem
+        </p>
+
+        <p>
+            ☐ Total checks and total assignment time
+        </p>
+
+        <p style="margin-bottom:0;">
+            ☐ Completion certificate
+        </p>
+
+    </div>
+
+
+    <div class="form-grid">
+
         <div>
-          <label for="firstName">First name</label>
 
-          <input
-            id="firstName"
-            type="text"
-            autocomplete="given-name"
-            maxlength="40"
-          >
+            <label for="firstName">
+                First name
+            </label>
+
+            <input
+                id="firstName"
+                type="text"
+                autocomplete="given-name"
+                maxlength="40"
+            >
+
         </div>
 
+
         <div>
-          <label for="lastName">Last name</label>
 
-          <input
-            id="lastName"
-            type="text"
-            autocomplete="family-name"
-            maxlength="40"
-          >
+            <label for="lastName">
+                Last name
+            </label>
+
+            <input
+                id="lastName"
+                type="text"
+                autocomplete="family-name"
+                maxlength="40"
+            >
+
         </div>
-      </div>
 
-      <div class="button-row">
-        <button id="startBtn" class="primary-btn" type="button">
-          Generate My Assignment
+    </div>
+
+
+    <div class="button-row">
+
+        <button
+            id="startBtn"
+            class="primary-btn"
+            type="button"
+        >
+            Generate My Assignment
         </button>
-      </div>
 
-      <div
+    </div>
+
+
+    <div
         id="welcomeFeedback"
         class="feedback"
         role="status"
         aria-live="polite"
-      ></div>
-    </section>
+    ></div>
 
-    <!-- =========================================================
-         ASSIGNMENT HEADER
-         ========================================================= -->
+</section>
 
-    <section id="assignmentHeader" class="panel purple-panel hidden">
-      <div>
-        <span id="assignmentId" class="assignment-id"></span>
-      </div>
 
-      <h2 id="studentDisplayName"></h2>
+<!-- =========================================================
+     ASSIGNMENT HEADER
+========================================================= -->
 
-      <p>
-        Complete both problems. Objective responses are checked automatically.
+<section
+    id="assignmentHeader"
+    class="panel purple-panel hidden"
+>
+
+    <div>
+
+        <span
+            id="assignmentId"
+            class="assignment-id"
+        ></span>
+
+    </div>
+
+
+    <h2 id="studentDisplayName"></h2>
+
+
+    <p>
+        Complete both problems.
+        Objective responses are checked automatically.
         Written explanations will be reviewed by your teacher.
-      </p>
+    </p>
 
-      <div class="progress-wrap">
-        <div class="progress-label">
-          <span>Assignment Progress</span>
-          <span id="progressText">0 of 2 problems complete</span>
+
+    <div class="status-grid">
+
+        <div class="status-card">
+
+            <span class="status-label">
+                Student
+            </span>
+
+            <span
+                id="statusStudent"
+                class="status-value"
+            >
+                —
+            </span>
+
         </div>
+
+
+        <div class="status-card">
+
+            <span class="status-label">
+                Elapsed Time
+            </span>
+
+            <span
+                id="statusTime"
+                class="status-value"
+            >
+                0:00
+            </span>
+
+        </div>
+
+
+        <div class="status-card">
+
+            <span class="status-label">
+                Problems Mastered
+            </span>
+
+            <span
+                id="statusMastered"
+                class="status-value"
+            >
+                0 / 2
+            </span>
+
+        </div>
+
+
+        <div class="status-card">
+
+            <span class="status-label">
+                Total Checks
+            </span>
+
+            <span
+                id="statusChecks"
+                class="status-value"
+            >
+                0
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="progress-wrap">
+
+        <div class="progress-label">
+
+            <span>
+                Assignment Progress
+            </span>
+
+            <span id="progressText">
+                0 of 2 problems complete
+            </span>
+
+        </div>
+
 
         <div class="progress-track">
-          <div id="progressBar" class="progress-bar"></div>
+
+            <div
+                id="progressBar"
+                class="progress-bar"
+            ></div>
+
         </div>
-      </div>
 
-      <div class="button-row no-print">
-        <button id="newStudentTopBtn" class="secondary-btn" type="button">
-          Start New Student
+    </div>
+
+
+    <div class="button-row no-print">
+
+        <button
+            id="newStudentTopBtn"
+            class="secondary-btn"
+            type="button"
+        >
+            Start New Student
         </button>
-      </div>
-    </section>
 
-    <!-- =========================================================
-         PROBLEM 1
-         ========================================================= -->
+    </div>
 
-    <section id="problemOnePanel" class="panel hidden">
-      <h2>Problem 1 — Find an Inverse Function</h2>
+</section>
 
-      <div class="directions panel" style="margin-top: 0; box-shadow: none;">
-        <p style="margin-top: 0;">
-          Find the inverse of the generated linear function.
+
+<!-- =========================================================
+     PROBLEM 1
+========================================================= -->
+
+<section
+    id="problemOnePanel"
+    class="panel hidden"
+>
+
+    <h2>
+        Problem 1 — Find an Inverse Function
+    </h2>
+
+
+    <div
+        class="directions panel"
+        style="
+            margin-top:0;
+            box-shadow:none;
+        "
+    >
+
+        <p style="margin-top:0;">
+            Find the inverse of the generated
+            linear function.
         </p>
 
-        <p style="margin-bottom: 0;">
-          Complete each algebraic step. Use the same variable and operation
-          patterns shown in the Learn It! and Practice It! pages.
+        <p style="margin-bottom:0;">
+            Complete each algebraic step,
+            select the correct inverse,
+            and verify an input-output pair.
         </p>
-      </div>
 
-      <div id="generatedFunction" class="math-box"></div>
+    </div>
 
-      <div class="step-card">
-        <h3>Step 1 — Rewrite Using y</h3>
+
+    <div
+        id="generatedFunction"
+        class="math-box"
+    ></div>
+
+
+    <div class="step-card">
+
+        <h3>
+            Step 1 — Rewrite Using y
+        </h3>
 
         <label for="stepOneInput">
-          Rewrite the function using <em>y</em>.
+            Rewrite the function using
+            <em>y</em>.
         </label>
 
         <input
-          id="stepOneInput"
-          type="text"
-          placeholder="Example: y = 3x + 5"
+            id="stepOneInput"
+            type="text"
+            placeholder="Example: y = 3x + 5"
         >
-      </div>
 
-      <div class="step-card">
-        <h3>Step 2 — Switch x and y</h3>
+    </div>
+
+
+    <div class="step-card">
+
+        <h3>
+            Step 2 — Switch x and y
+        </h3>
 
         <label for="stepTwoInput">
-          Write the equation after switching <em>x</em> and <em>y</em>.
+            Write the equation after switching
+            <em>x</em> and <em>y</em>.
         </label>
 
         <input
-          id="stepTwoInput"
-          type="text"
-          placeholder="Example: x = 3y + 5"
+            id="stepTwoInput"
+            type="text"
+            placeholder="Example: x = 3y + 5"
         >
-      </div>
 
-      <div class="step-card">
-        <h3>Step 3 — Choose the Correct Inverse</h3>
+    </div>
+
+
+    <div class="step-card">
+
+        <h3>
+            Step 3 — Choose the Correct Inverse
+        </h3>
 
         <p>
-          Select the equation that correctly solves for
-          <em>f</em><sup>−1</sup>(<em>x</em>).
+            Select the equation that correctly solves for
+            <em>f</em><sup>−1</sup>(<em>x</em>).
         </p>
 
-        <div id="inverseChoices" class="choice-grid"></div>
-      </div>
+        <div
+            id="inverseChoices"
+            class="choice-grid"
+        ></div>
 
-      <div class="step-card">
-        <h3>Step 4 — Check a Function Value</h3>
+    </div>
+
+
+    <div class="step-card">
+
+        <h3>
+            Step 4 — Check a Function Value
+        </h3>
 
         <p id="valueCheckPrompt"></p>
 
         <label for="valueCheckInput">
-          Enter the inverse value.
+            Enter the inverse value.
         </label>
 
         <input
-          id="valueCheckInput"
-          type="text"
-          inputmode="numeric"
-          placeholder="Enter a number"
+            id="valueCheckInput"
+            type="text"
+            inputmode="numeric"
+            placeholder="Enter a number"
         >
-      </div>
 
-      <div class="step-card">
-        <h3>Step 5 — Explain</h3>
+    </div>
+
+
+    <!-- WHITEBOARD 1 -->
+
+    <div class="whiteboard-section">
+
+        <h3>
+            Whiteboard Work Space
+        </h3>
+
+        <p class="whiteboard-help">
+            Show the variable switch,
+            inverse operations,
+            solving steps,
+            or function-value check here.
+            This work will appear in your final report.
+        </p>
+
+
+        <div class="canvas-wrap">
+
+            <canvas
+                id="boardP1"
+                class="whiteboard"
+                tabindex="0"
+                aria-label="Whiteboard for Problem 1 inverse-function algebra"
+            ></canvas>
+
+        </div>
+
+
+        <div class="board-controls">
+
+            <button
+                type="button"
+                class="secondary-btn"
+                onclick="
+                    setBoardMode(
+                        'boardP1',
+                        'draw'
+                    )
+                "
+            >
+                Draw
+            </button>
+
+
+            <button
+                type="button"
+                class="secondary-btn"
+                onclick="
+                    setBoardMode(
+                        'boardP1',
+                        'erase'
+                    )
+                "
+            >
+                Erase
+            </button>
+
+
+            <button
+                type="button"
+                class="danger-btn"
+                onclick="
+                    clearBoard(
+                        'boardP1'
+                    )
+                "
+            >
+                Clear Whiteboard
+            </button>
+
+
+            <label>
+
+                Pen size
+
+                <input
+                    type="range"
+                    min="2"
+                    max="12"
+                    value="3"
+                    oninput="
+                        setBoardSize(
+                            'boardP1',
+                            this.value
+                        )
+                    "
+                >
+
+            </label>
+
+        </div>
+
+    </div>
+
+
+    <div class="step-card">
+
+        <h3>
+            Step 5 — Explain
+        </h3>
 
         <label for="problemOneExplanation">
-          Explain how the inverse reverses the original function’s operations.
+            Explain how the inverse reverses
+            the original function’s operations.
         </label>
 
         <textarea
-          id="problemOneExplanation"
-          placeholder="Write at least one complete sentence."
+            id="problemOneExplanation"
+            placeholder="Write at least one complete sentence."
         ></textarea>
-      </div>
 
-      <div class="button-row">
-        <button id="checkProblemOneBtn" class="primary-btn" type="button">
-          Check Problem 1
+    </div>
+
+
+    <div class="check-row">
+
+        <button
+            id="checkProblemOneBtn"
+            class="primary-btn"
+            type="button"
+        >
+            Check Problem 1
         </button>
-      </div>
 
-      <div
+
+        <span class="check-counter">
+
+            Checks used:
+
+            <span id="p1CheckCount">
+                0
+            </span>
+
+        </span>
+
+    </div>
+
+
+    <div
         id="problemOneFeedback"
         class="feedback"
         role="status"
         aria-live="polite"
-      ></div>
-    </section>
+    ></div>
 
-    <!-- =========================================================
-         PROBLEM 2
-         ========================================================= -->
+</section>
 
-    <section id="problemTwoPanel" class="panel hidden">
-      <h2>Problem 2 — Final Case File</h2>
 
-      <p>
-        Review the four clues below. Three clues correctly describe the same
-        inverse relationship. One clue is incorrect.
-      </p>
+<!-- =========================================================
+     PROBLEM 2
+========================================================= -->
 
-      <div id="caseFunction" class="math-box"></div>
+<section
+    id="problemTwoPanel"
+    class="panel hidden"
+>
 
-      <div id="evidenceGrid" class="evidence-grid"></div>
+    <h2>
+        Problem 2 — Final Case File
+    </h2>
 
-      <div class="step-card">
-        <h3>Part A — Identify the Incorrect Clue</h3>
+    <p>
+        Review the four clues below.
+        Three clues correctly describe the same
+        inverse relationship.
+        One clue is incorrect.
+    </p>
 
-        <div id="faultyClueChoices" class="choice-grid"></div>
-      </div>
 
-      <div class="step-card">
-        <h3>Part B — Choose the Correction</h3>
+    <div
+        id="caseFunction"
+        class="math-box"
+    ></div>
+
+
+    <div
+        id="evidenceGrid"
+        class="evidence-grid"
+    ></div>
+
+
+    <div class="step-card">
+
+        <h3>
+            Part A — Identify the Incorrect Clue
+        </h3>
+
+        <div
+            id="faultyClueChoices"
+            class="choice-grid"
+        ></div>
+
+    </div>
+
+
+    <div class="step-card">
+
+        <h3>
+            Part B — Choose the Correction
+        </h3>
 
         <p>
-          Select the corrected version of the faulty clue.
+            Select the corrected version
+            of the faulty clue.
         </p>
 
-        <div id="correctionChoices" class="choice-grid"></div>
-      </div>
+        <div
+            id="correctionChoices"
+            class="choice-grid"
+        ></div>
 
-      <div class="step-card">
-        <h3>Part C — Explain Your Reasoning</h3>
+    </div>
+
+
+    <!-- WHITEBOARD 2 -->
+
+    <div class="whiteboard-section">
+
+        <h3>
+            Whiteboard Work Space
+        </h3>
+
+        <p class="whiteboard-help">
+            Compare the ordered pairs,
+            table, graph, and equation here.
+            Show why one clue is inconsistent
+            with the inverse relationship.
+            This work will appear in your final report.
+        </p>
+
+
+        <div class="canvas-wrap">
+
+            <canvas
+                id="boardP2"
+                class="whiteboard"
+                tabindex="0"
+                aria-label="Whiteboard for Problem 2 inverse-function case file"
+            ></canvas>
+
+        </div>
+
+
+        <div class="board-controls">
+
+            <button
+                type="button"
+                class="secondary-btn"
+                onclick="
+                    setBoardMode(
+                        'boardP2',
+                        'draw'
+                    )
+                "
+            >
+                Draw
+            </button>
+
+
+            <button
+                type="button"
+                class="secondary-btn"
+                onclick="
+                    setBoardMode(
+                        'boardP2',
+                        'erase'
+                    )
+                "
+            >
+                Erase
+            </button>
+
+
+            <button
+                type="button"
+                class="danger-btn"
+                onclick="
+                    clearBoard(
+                        'boardP2'
+                    )
+                "
+            >
+                Clear Whiteboard
+            </button>
+
+
+            <label>
+
+                Pen size
+
+                <input
+                    type="range"
+                    min="2"
+                    max="12"
+                    value="3"
+                    oninput="
+                        setBoardSize(
+                            'boardP2',
+                            this.value
+                        )
+                    "
+                >
+
+            </label>
+
+        </div>
+
+    </div>
+
+
+    <div class="step-card">
+
+        <h3>
+            Part C — Explain Your Reasoning
+        </h3>
 
         <label for="problemTwoExplanation">
-          Explain why the selected clue was incorrect and how the correction
-          represents an inverse relationship.
+            Explain why the selected clue was incorrect
+            and how the correction represents
+            an inverse relationship.
         </label>
 
         <textarea
-          id="problemTwoExplanation"
-          placeholder="Use ordered pairs, tables, graphs, or inverse operations in your explanation."
+            id="problemTwoExplanation"
+            placeholder="Use ordered pairs, tables, graphs, or inverse operations in your explanation."
         ></textarea>
-      </div>
 
-      <div class="button-row">
-        <button id="checkProblemTwoBtn" class="primary-btn" type="button">
-          Check Problem 2
+    </div>
+
+
+    <div class="check-row">
+
+        <button
+            id="checkProblemTwoBtn"
+            class="primary-btn"
+            type="button"
+        >
+            Check Problem 2
         </button>
-      </div>
 
-      <div
+
+        <span class="check-counter">
+
+            Checks used:
+
+            <span id="p2CheckCount">
+                0
+            </span>
+
+        </span>
+
+    </div>
+
+
+    <div
         id="problemTwoFeedback"
         class="feedback"
         role="status"
         aria-live="polite"
-      ></div>
-    </section>
+    ></div>
 
-    <!-- =========================================================
-         SUMMARY
-         ========================================================= -->
+</section>
 
-    <section id="summaryPanel" class="panel success-panel hidden">
-      <h2>Assignment Response Summary</h2>
 
-      <p>
-        Review your work. Then use your browser’s print menu and choose
-        <strong>Save as PDF</strong>.
-      </p>
+<!-- =========================================================
+     SUMMARY / COMPLETION REPORT
+========================================================= -->
 
-      <table class="summary-table">
+<section
+    id="summaryPanel"
+    class="panel success-panel hidden"
+>
+
+    <h2>
+        Algebra 2 Prove It! Submission Report
+    </h2>
+
+    <p>
+        Unit 4 Week 3 — Inverse Functions
+    </p>
+
+
+    <div class="overview no-print">
+
+        <h2>
+            Save and Submit Your Work
+        </h2>
+
+        <p>
+            This report includes your complete submission:
+            every typed response,
+            every selected response,
+            both whiteboards,
+            checks used,
+            total assignment time,
+            and your completion certificate.
+        </p>
+
+        <p style="margin-bottom:0;">
+            Select
+            <strong>Print / Save as PDF</strong>
+            and upload the saved PDF to Canvas.
+        </p>
+
+    </div>
+
+
+    <div class="button-row no-print">
+
+        <button
+            id="printBtn"
+            class="primary-btn"
+            type="button"
+        >
+            Print / Save as PDF
+        </button>
+
+
+        <button
+            id="returnBtn"
+            class="secondary-btn"
+            type="button"
+        >
+            Return to Assignment
+        </button>
+
+    </div>
+
+
+    <!-- COMPLETION INFORMATION -->
+
+    <section class="report-section">
+
+        <h2>
+            Student and Completion Information
+        </h2>
+
+
+        <table class="summary-table">
+
         <tbody>
-          <tr>
-            <th>Student</th>
+
+        <tr>
+
+            <th>
+                Student
+            </th>
+
             <td id="summaryStudent"></td>
-          </tr>
 
-          <tr>
-            <th>Assignment ID</th>
+        </tr>
+
+
+        <tr>
+
+            <th>
+                Assignment ID
+            </th>
+
             <td id="summaryId"></td>
-          </tr>
 
-          <tr>
-            <th>Generated Function</th>
-            <td id="summaryFunction"></td>
-          </tr>
+        </tr>
 
-          <tr>
-            <th>Student Inverse Choice</th>
-            <td id="summaryInverse"></td>
-          </tr>
 
-          <tr>
-            <th>Inverse Value Check</th>
-            <td id="summaryValueCheck"></td>
-          </tr>
+        <tr>
 
-          <tr>
-            <th>Problem 1 Explanation</th>
-            <td id="summaryExplanationOne"></td>
-          </tr>
+            <th>
+                Started
+            </th>
 
-          <tr>
-            <th>Incorrect Clue Selected</th>
-            <td id="summaryFaultyClue"></td>
-          </tr>
+            <td id="summaryStarted"></td>
 
-          <tr>
-            <th>Correction Selected</th>
-            <td id="summaryCorrection"></td>
-          </tr>
+        </tr>
 
-          <tr>
-            <th>Problem 2 Explanation</th>
-            <td id="summaryExplanationTwo"></td>
-          </tr>
 
-          <tr>
-            <th>Automatically Checked Items</th>
+        <tr>
+
+            <th>
+                Completed
+            </th>
+
+            <td id="summaryCompleted"></td>
+
+        </tr>
+
+
+        <tr>
+
+            <th>
+                Total Time
+            </th>
+
+            <td id="summaryElapsed"></td>
+
+        </tr>
+
+
+        <tr>
+
+            <th>
+                Problem 1 Checks
+            </th>
+
+            <td id="summaryP1Checks"></td>
+
+        </tr>
+
+
+        <tr>
+
+            <th>
+                Problem 2 Checks
+            </th>
+
+            <td id="summaryP2Checks"></td>
+
+        </tr>
+
+
+        <tr>
+
+            <th>
+                Total Checks
+            </th>
+
+            <td id="summaryTotalChecks"></td>
+
+        </tr>
+
+
+        <tr>
+
+            <th>
+                Automatically Checked Items
+            </th>
+
             <td id="summaryScore"></td>
-          </tr>
 
-          <tr>
-            <th>Teacher Review Needed</th>
-            <td>Written explanations</td>
-          </tr>
+        </tr>
+
+
+        <tr>
+
+            <th>
+                Completion Code
+            </th>
+
+            <td id="summaryCode"></td>
+
+        </tr>
+
         </tbody>
-      </table>
 
-      <div class="button-row no-print">
-        <button class="primary-btn" type="button" onclick="window.print()">
-          Print or Save as PDF
-        </button>
+        </table>
 
-        <button id="returnBtn" class="secondary-btn" type="button">
-          Return to Assignment
-        </button>
-
-        <button id="finishClearBtn" class="danger-btn" type="button">
-          Finish and Clear Saved Work
-        </button>
-      </div>
-
-      <div
-        style="padding: 14px; margin-top: 16px; background: #fff8e6; border-left: 5px solid #f2b705; border-radius: 8px;"
-      >
-        <strong>Important:</strong>
-        Save the PDF before selecting
-        <strong>Finish and Clear Saved Work</strong>. Clearing the work cannot
-        be undone on this device.
-      </div>
-
-      <p class="small-note">
-        Upload the saved PDF to the Unit 4 Week 3 Prove It! assignment in Canvas.
-      </p>
     </section>
 
-  </main>
 
-  <script>
-    "use strict";
+    <!-- PROBLEM 1 REPORT -->
 
-    const STORAGE_PREFIX = "u4w3InverseProveItV2_";
+    <section class="report-section">
 
-    const state = {
-      firstName: "",
-      lastName: "",
-      fullName: "",
-      seed: 0,
-      assignmentId: "",
-      storageKey: "",
-      generated: null,
-      problemOneComplete: false,
-      problemTwoComplete: false,
-      selectedInverseIndex: null,
-      selectedFaultyIndex: null,
-      selectedCorrectionIndex: null,
-      autoScore: 0,
-      autoTotal: 6
-    };
+        <h2>
+            Problem 1 — Find an Inverse Function
+        </h2>
 
-    const welcomePanel = document.getElementById("welcomePanel");
-    const assignmentHeader = document.getElementById("assignmentHeader");
-    const problemOnePanel = document.getElementById("problemOnePanel");
-    const problemTwoPanel = document.getElementById("problemTwoPanel");
-    const summaryPanel = document.getElementById("summaryPanel");
 
-    const firstNameInput = document.getElementById("firstName");
-    const lastNameInput = document.getElementById("lastName");
-    const startBtn = document.getElementById("startBtn");
-    const welcomeFeedback = document.getElementById("welcomeFeedback");
+        <div class="question-metrics">
 
-    const studentDisplayName = document.getElementById("studentDisplayName");
-    const assignmentId = document.getElementById("assignmentId");
-    const progressText = document.getElementById("progressText");
-    const progressBar = document.getElementById("progressBar");
+            <div>
 
-    const generatedFunction = document.getElementById("generatedFunction");
-    const stepOneInput = document.getElementById("stepOneInput");
-    const stepTwoInput = document.getElementById("stepTwoInput");
-    const inverseChoices = document.getElementById("inverseChoices");
-    const valueCheckPrompt = document.getElementById("valueCheckPrompt");
-    const valueCheckInput = document.getElementById("valueCheckInput");
-    const problemOneExplanation =
-      document.getElementById("problemOneExplanation");
-    const checkProblemOneBtn =
-      document.getElementById("checkProblemOneBtn");
-    const problemOneFeedback =
-      document.getElementById("problemOneFeedback");
+                <strong>
+                    Status:
+                </strong>
 
-    const caseFunction = document.getElementById("caseFunction");
-    const evidenceGrid = document.getElementById("evidenceGrid");
-    const faultyClueChoices =
-      document.getElementById("faultyClueChoices");
-    const correctionChoices =
-      document.getElementById("correctionChoices");
-    const problemTwoExplanation =
-      document.getElementById("problemTwoExplanation");
-    const checkProblemTwoBtn =
-      document.getElementById("checkProblemTwoBtn");
-    const problemTwoFeedback =
-      document.getElementById("problemTwoFeedback");
+                Mastered
 
-    const newStudentTopBtn =
-      document.getElementById("newStudentTopBtn");
-    const returnBtn = document.getElementById("returnBtn");
-    const finishClearBtn =
-      document.getElementById("finishClearBtn");
+            </div>
 
-    function hashString(text) {
-      let hash = 2166136261;
 
-      for (let i = 0; i < text.length; i += 1) {
-        hash ^= text.charCodeAt(i);
-        hash = Math.imul(hash, 16777619);
-      }
+            <div>
 
-      return hash >>> 0;
+                <strong>
+                    Checks Used:
+                </strong>
+
+                <span id="reportP1Checks"></span>
+
+            </div>
+
+        </div>
+
+
+        <h3>
+            Generated Function
+        </h3>
+
+        <div
+            id="reportGeneratedFunction"
+            class="report-response"
+        ></div>
+
+
+        <h3>
+            Step 1 — Student Rewrite Using y
+        </h3>
+
+        <div
+            id="reportStepOne"
+            class="report-response"
+        ></div>
+
+
+        <h3>
+            Step 2 — Student Equation After Switching x and y
+        </h3>
+
+        <div
+            id="reportStepTwo"
+            class="report-response"
+        ></div>
+
+
+        <h3>
+            Step 3 — Student Inverse Choice
+        </h3>
+
+        <div
+            id="reportInverseChoice"
+            class="report-response"
+        ></div>
+
+
+        <h3>
+            Step 4 — Inverse Value Check
+        </h3>
+
+        <div
+            id="reportValuePrompt"
+            class="report-response"
+        ></div>
+
+        <div
+            id="reportValueResponse"
+            class="report-response"
+            style="margin-top:8px;"
+        ></div>
+
+
+        <h3>
+            Step 5 — Student Explanation
+        </h3>
+
+        <div
+            id="reportExplanationOne"
+            class="report-response"
+        ></div>
+
+
+        <h3>
+            Whiteboard Work
+        </h3>
+
+        <div
+            id="reportBoardP1"
+            class="report-board"
+        ></div>
+
+    </section>
+
+
+    <!-- PROBLEM 2 REPORT -->
+
+    <section class="report-section">
+
+        <h2>
+            Problem 2 — Final Case File
+        </h2>
+
+
+        <div class="question-metrics">
+
+            <div>
+
+                <strong>
+                    Status:
+                </strong>
+
+                Mastered
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    Checks Used:
+                </strong>
+
+                <span id="reportP2Checks"></span>
+
+            </div>
+
+        </div>
+
+
+        <h3>
+            Original Function
+        </h3>
+
+        <div
+            id="reportCaseFunction"
+            class="report-response"
+        ></div>
+
+
+        <h3>
+            Clues Presented
+        </h3>
+
+        <div id="reportEvidence"></div>
+
+
+        <h3>
+            Part A — Incorrect Clue Selected
+        </h3>
+
+        <div
+            id="reportFaultyClue"
+            class="report-response"
+        ></div>
+
+
+        <h3>
+            Part B — Correction Selected
+        </h3>
+
+        <div
+            id="reportCorrection"
+            class="report-response"
+        ></div>
+
+
+        <h3>
+            Part C — Student Explanation
+        </h3>
+
+        <div
+            id="reportExplanationTwo"
+            class="report-response"
+        ></div>
+
+
+        <h3>
+            Whiteboard Work
+        </h3>
+
+        <div
+            id="reportBoardP2"
+            class="report-board"
+        ></div>
+
+    </section>
+
+
+    <!-- CERTIFICATE -->
+
+    <div id="certificate">
+
+        <div class="certificate-seal">
+            ✓
+        </div>
+
+
+        <h2>
+            Prove It! Complete
+        </h2>
+
+
+        <p class="certificate-title">
+
+            <strong>
+                Algebra 2 Unit 4 Week 3 Prove It!
+            </strong>
+
+        </p>
+
+
+        <p class="certificate-title">
+            Inverse Functions
+        </p>
+
+
+        <table class="summary-table">
+
+        <tbody>
+
+        <tr>
+
+            <th>
+                Student
+            </th>
+
+            <td id="certStudent"></td>
+
+        </tr>
+
+
+        <tr>
+
+            <th>
+                Assignment ID
+            </th>
+
+            <td id="certId"></td>
+
+        </tr>
+
+
+        <tr>
+
+            <th>
+                Date
+            </th>
+
+            <td id="certDate"></td>
+
+        </tr>
+
+
+        <tr>
+
+            <th>
+                Completion Time
+            </th>
+
+            <td id="certTime"></td>
+
+        </tr>
+
+
+        <tr>
+
+            <th>
+                Total Assignment Time
+            </th>
+
+            <td id="certElapsed"></td>
+
+        </tr>
+
+
+        <tr>
+
+            <th>
+                Total Checks Used
+            </th>
+
+            <td id="certTotalChecks"></td>
+
+        </tr>
+
+
+        <tr>
+
+            <th>
+                Completion Code
+            </th>
+
+            <td id="certCode"></td>
+
+        </tr>
+
+        </tbody>
+
+        </table>
+
+
+        <h3 style="margin-top:22px;">
+            Mastery Evidence
+        </h3>
+
+
+        <table class="summary-table">
+
+        <thead>
+
+        <tr>
+
+            <th>
+                Assessment Item
+            </th>
+
+            <th>
+                Result
+            </th>
+
+            <th>
+                Checks Used
+            </th>
+
+        </tr>
+
+        </thead>
+
+
+        <tbody>
+
+        <tr>
+
+            <td>
+                Problem 1 —
+                Find an Inverse Function
+            </td>
+
+            <td>
+                Mastered
+            </td>
+
+            <td id="certP1Checks"></td>
+
+        </tr>
+
+
+        <tr>
+
+            <td>
+                Problem 2 —
+                Final Case File
+            </td>
+
+            <td>
+                Mastered
+            </td>
+
+            <td id="certP2Checks"></td>
+
+        </tr>
+
+        </tbody>
+
+        </table>
+
+
+        <p style="margin-top:20px;">
+            This certificate accompanies the complete
+            student-response report shown on the
+            preceding pages.
+        </p>
+
+    </div>
+
+
+    <div class="button-row no-print">
+
+        <button
+            id="finishClearBtn"
+            class="danger-btn"
+            type="button"
+        >
+            Finish and Clear Saved Work
+        </button>
+
+    </div>
+
+
+    <div
+        class="directions no-print"
+        style="
+            padding:14px;
+            margin-top:16px;
+            border-radius:8px;
+        "
+    >
+
+        <strong>
+            Important:
+        </strong>
+
+        Save the PDF before selecting
+        <strong>Finish and Clear Saved Work</strong>.
+        Clearing the work cannot be undone on this device.
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+<div
+    id="savedIndicator"
+    class="saved-indicator"
+    aria-live="polite"
+>
+    Work saved
+</div>
+
+
+<script>
+
+"use strict";
+
+
+/* =========================================================
+   CONSTANTS / STATE
+========================================================= */
+
+const STORAGE_PREFIX =
+    "u4w3InverseProveItV3_";
+
+
+const state = {
+
+    firstName:
+        "",
+
+    lastName:
+        "",
+
+    fullName:
+        "",
+
+    seed:
+        0,
+
+    assignmentId:
+        "",
+
+    storageKey:
+        "",
+
+    generated:
+        null,
+
+    problemOneComplete:
+        false,
+
+    problemTwoComplete:
+        false,
+
+    selectedInverseIndex:
+        null,
+
+    selectedFaultyIndex:
+        null,
+
+    selectedCorrectionIndex:
+        null,
+
+    p1Checks:
+        0,
+
+    p2Checks:
+        0,
+
+    autoScore:
+        0,
+
+    autoTotal:
+        6,
+
+    startedAt:
+        null,
+
+    completedAt:
+        null,
+
+    completionCode:
+        "",
+
+    boardImages: {
+
+        boardP1:
+            "",
+
+        boardP2:
+            ""
+
     }
 
-    function mulberry32(seed) {
-      return function random() {
-        let value = seed += 0x6D2B79F5;
+};
 
-        value = Math.imul(
-          value ^ (value >>> 15),
-          value | 1
-        );
+
+let timerInterval =
+    null;
+
+
+/* =========================================================
+   ELEMENTS
+========================================================= */
+
+const welcomePanel =
+    document.getElementById(
+        "welcomePanel"
+    );
+
+
+const assignmentHeader =
+    document.getElementById(
+        "assignmentHeader"
+    );
+
+
+const problemOnePanel =
+    document.getElementById(
+        "problemOnePanel"
+    );
+
+
+const problemTwoPanel =
+    document.getElementById(
+        "problemTwoPanel"
+    );
+
+
+const summaryPanel =
+    document.getElementById(
+        "summaryPanel"
+    );
+
+
+const firstNameInput =
+    document.getElementById(
+        "firstName"
+    );
+
+
+const lastNameInput =
+    document.getElementById(
+        "lastName"
+    );
+
+
+const startBtn =
+    document.getElementById(
+        "startBtn"
+    );
+
+
+const welcomeFeedback =
+    document.getElementById(
+        "welcomeFeedback"
+    );
+
+
+const studentDisplayName =
+    document.getElementById(
+        "studentDisplayName"
+    );
+
+
+const assignmentId =
+    document.getElementById(
+        "assignmentId"
+    );
+
+
+const progressText =
+    document.getElementById(
+        "progressText"
+    );
+
+
+const progressBar =
+    document.getElementById(
+        "progressBar"
+    );
+
+
+const generatedFunction =
+    document.getElementById(
+        "generatedFunction"
+    );
+
+
+const stepOneInput =
+    document.getElementById(
+        "stepOneInput"
+    );
+
+
+const stepTwoInput =
+    document.getElementById(
+        "stepTwoInput"
+    );
+
+
+const inverseChoices =
+    document.getElementById(
+        "inverseChoices"
+    );
+
+
+const valueCheckPrompt =
+    document.getElementById(
+        "valueCheckPrompt"
+    );
+
+
+const valueCheckInput =
+    document.getElementById(
+        "valueCheckInput"
+    );
+
+
+const problemOneExplanation =
+    document.getElementById(
+        "problemOneExplanation"
+    );
+
+
+const checkProblemOneBtn =
+    document.getElementById(
+        "checkProblemOneBtn"
+    );
+
+
+const problemOneFeedback =
+    document.getElementById(
+        "problemOneFeedback"
+    );
+
+
+const caseFunction =
+    document.getElementById(
+        "caseFunction"
+    );
+
+
+const evidenceGrid =
+    document.getElementById(
+        "evidenceGrid"
+    );
+
+
+const faultyClueChoices =
+    document.getElementById(
+        "faultyClueChoices"
+    );
+
+
+const correctionChoices =
+    document.getElementById(
+        "correctionChoices"
+    );
+
+
+const problemTwoExplanation =
+    document.getElementById(
+        "problemTwoExplanation"
+    );
+
+
+const checkProblemTwoBtn =
+    document.getElementById(
+        "checkProblemTwoBtn"
+    );
+
+
+const problemTwoFeedback =
+    document.getElementById(
+        "problemTwoFeedback"
+    );
+
+
+const newStudentTopBtn =
+    document.getElementById(
+        "newStudentTopBtn"
+    );
+
+
+const returnBtn =
+    document.getElementById(
+        "returnBtn"
+    );
+
+
+const finishClearBtn =
+    document.getElementById(
+        "finishClearBtn"
+    );
+
+
+const printBtn =
+    document.getElementById(
+        "printBtn"
+    );
+
+
+const savedIndicator =
+    document.getElementById(
+        "savedIndicator"
+    );
+
+
+/* =========================================================
+   SEEDED RANDOMIZATION
+========================================================= */
+
+function hashString(
+    text
+) {
+
+    let hash =
+        2166136261;
+
+
+    for (
+
+        let i =
+            0;
+
+        i <
+            text.length;
+
+        i +=
+            1
+
+    ) {
+
+        hash ^=
+            text.charCodeAt(
+                i
+            );
+
+
+        hash =
+            Math.imul(
+
+                hash,
+
+                16777619
+
+            );
+
+    }
+
+
+    return (
+        hash >>>
+        0
+    );
+
+}
+
+
+function mulberry32(
+    seed
+) {
+
+    return function random() {
+
+        let value =
+            seed +=
+            0x6D2B79F5;
+
+
+        value =
+            Math.imul(
+
+                value ^
+                (
+                    value >>>
+                    15
+                ),
+
+                value |
+                1
+
+            );
+
 
         value ^=
-          value +
-          Math.imul(
-            value ^ (value >>> 7),
-            value | 61
-          );
+
+            value
+
+            +
+
+            Math.imul(
+
+                value ^
+                (
+                    value >>>
+                    7
+                ),
+
+                value |
+                61
+
+            );
+
 
         return (
-          ((value ^ (value >>> 14)) >>> 0) /
-          4294967296
+
+            (
+                (
+                    value ^
+                    (
+                        value >>>
+                        14
+                    )
+                )
+
+                >>>
+
+                0
+            )
+
+            /
+
+            4294967296
+
         );
-      };
+
+    };
+
+}
+
+
+function choose(
+    random,
+    array
+) {
+
+    return array[
+
+        Math.floor(
+
+            random() *
+            array.length
+
+        )
+
+    ];
+
+}
+
+
+function shuffle(
+    random,
+    array
+) {
+
+    const copy =
+        [
+            ...array
+        ];
+
+
+    for (
+
+        let i =
+            copy.length -
+            1;
+
+        i >
+            0;
+
+        i -=
+            1
+
+    ) {
+
+        const j =
+            Math.floor(
+
+                random() *
+                (
+                    i +
+                    1
+                )
+
+            );
+
+
+        [
+            copy[i],
+            copy[j]
+        ] =
+        [
+            copy[j],
+            copy[i]
+        ];
+
     }
 
-    function choose(random, array) {
-      return array[
-        Math.floor(random() * array.length)
-      ];
+
+    return copy;
+
+}
+
+
+/* =========================================================
+   MATH FORMATTING
+========================================================= */
+
+function formatLinear(
+    a,
+    b,
+    variable = "x"
+) {
+
+    let expression =
+        "";
+
+
+    if (
+        a ===
+        1
+    ) {
+
+        expression =
+            variable;
+
+    } else if (
+        a ===
+        -1
+    ) {
+
+        expression =
+            "−" +
+            variable;
+
+    } else {
+
+        expression =
+            a +
+            variable;
+
     }
 
-    function shuffle(random, array) {
-      const copy = [...array];
 
-      for (let i = copy.length - 1; i > 0; i -= 1) {
-        const j = Math.floor(random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
+    if (
+        b >
+        0
+    ) {
 
-      return copy;
+        expression +=
+
+            " + "
+
+            +
+
+            b;
+
+    } else if (
+        b <
+        0
+    ) {
+
+        expression +=
+
+            " − "
+
+            +
+
+            Math.abs(
+                b
+            );
+
     }
 
-    function formatLinear(a, b, variable = "x") {
-      let expression = "";
 
-      if (a === 1) {
-        expression = variable;
-      } else if (a === -1) {
-        expression = `−${variable}`;
-      } else {
-        expression = `${a}${variable}`;
-      }
+    return expression;
 
-      if (b > 0) {
-        expression += ` + ${b}`;
-      } else if (b < 0) {
-        expression += ` − ${Math.abs(b)}`;
-      }
+}
 
-      return expression;
+
+function formatInverse(
+    a,
+    b
+) {
+
+    if (
+        b ===
+        0
+    ) {
+
+        return (
+
+            "f⁻¹(x) = x ÷ "
+
+            +
+
+            a
+
+        );
+
     }
 
-    function formatInverse(a, b) {
-      if (b === 0) {
-        return `f⁻¹(x) = x ÷ ${a}`;
-      }
 
-      if (b > 0) {
-        return `f⁻¹(x) = (x − ${b}) ÷ ${a}`;
-      }
+    if (
+        b >
+        0
+    ) {
 
-      return `f⁻¹(x) = (x + ${Math.abs(b)}) ÷ ${a}`;
+        return (
+
+            "f⁻¹(x) = (x − "
+
+            +
+
+            b
+
+            +
+
+            ") ÷ "
+
+            +
+
+            a
+
+        );
+
     }
 
-    function normalizeText(value) {
-      return value
+
+    return (
+
+        "f⁻¹(x) = (x + "
+
+        +
+
+        Math.abs(
+            b
+        )
+
+        +
+
+        ") ÷ "
+
+        +
+
+        a
+
+    );
+
+}
+
+
+function normalizeText(
+    value
+) {
+
+    return String(
+        value
+    )
         .toLowerCase()
-        .replace(/\s+/g, "")
-        .replace(/−/g, "-")
-        .replace(/\*/g, "");
-    }
+        .replace(
+            /\s+/g,
+            ""
+        )
+        .replace(
+            /−/g,
+            "-"
+        )
+        .replace(
+            /\*/g,
+            ""
+        );
 
-    function buildAssignmentId(seed) {
-      return `INV-${seed
-        .toString(36)
-        .toUpperCase()
-        .slice(0, 7)}`;
-    }
+}
 
-    function getStorageKey(assignmentIdValue) {
-      return `${STORAGE_PREFIX}${assignmentIdValue}`;
-    }
 
-    function generateAssignment(seed) {
-      const random = mulberry32(seed);
+function buildAssignmentId(
+    seed
+) {
 
-      const slopes = [
-        -5, -4, -3, -2,
-        2, 3, 4, 5
-      ];
+    return (
 
-      const intercepts = [
-        -9, -7, -6, -5, -3,
-        3, 4, 6, 7, 8, 9
-      ];
+        "INV-"
 
-      const a = choose(random, slopes);
-      const b = choose(random, intercepts);
+        +
 
-      const inputValue = choose(
-        random,
-        [-4, -3, -2, -1, 1, 2, 3, 4]
-      );
+        seed
+            .toString(
+                36
+            )
+            .toUpperCase()
+            .slice(
+                0,
+                7
+            )
 
-      const outputValue =
-        a * inputValue + b;
+    );
 
-      const correctInverse =
-        formatInverse(a, b);
+}
 
-      const wrongSignInverse =
-        b > 0
-          ? `f⁻¹(x) = (x + ${b}) ÷ ${a}`
-          : `f⁻¹(x) = (x − ${Math.abs(b)}) ÷ ${a}`;
 
-      const unchangedFunction =
-        `f⁻¹(x) = ${formatLinear(a, b)}`;
+function getStorageKey(
+    assignmentIdValue
+) {
 
-      const wrongDenominator =
-        b > 0
-          ? `f⁻¹(x) = (x − ${b}) ÷ ${-a}`
-          : `f⁻¹(x) = (x + ${Math.abs(b)}) ÷ ${-a}`;
+    return (
 
-      const inverseOptions = shuffle(
-        random,
-        [
-          correctInverse,
-          wrongSignInverse,
-          unchangedFunction,
-          wrongDenominator
-        ]
-      );
+        STORAGE_PREFIX
 
-      const inverseCorrectIndex =
-        inverseOptions.indexOf(correctInverse);
+        +
 
-      const caseA = choose(
-        random,
-        [-4, -3, -2, -1, 1, 2, 3, 4]
-      );
+        assignmentIdValue
 
-      const caseB = a * caseA + b;
+    );
 
-      const secondA =
-        caseA + (caseA >= 0 ? 1 : -1);
+}
 
-      const secondB =
-        a * secondA + b;
 
-      const faultyType = choose(
-        random,
-        [
-          "orderedPair",
-          "table",
-          "graph",
-          "equation"
-        ]
-      );
+/* =========================================================
+   ASSIGNMENT GENERATION
+========================================================= */
 
-      const evidence = {
+function generateAssignment(
+    seed
+) {
+
+    const random =
+        mulberry32(
+            seed
+        );
+
+
+    const slopes = [
+
+        -5,
+        -4,
+        -3,
+        -2,
+        2,
+        3,
+        4,
+        5
+
+    ];
+
+
+    const intercepts = [
+
+        -9,
+        -7,
+        -6,
+        -5,
+        -3,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9
+
+    ];
+
+
+    const a =
+        choose(
+            random,
+            slopes
+        );
+
+
+    const b =
+        choose(
+            random,
+            intercepts
+        );
+
+
+    const inputValue =
+        choose(
+
+            random,
+
+            [
+                -4,
+                -3,
+                -2,
+                -1,
+                1,
+                2,
+                3,
+                4
+            ]
+
+        );
+
+
+    const outputValue =
+        a *
+        inputValue
+        +
+        b;
+
+
+    const correctInverse =
+        formatInverse(
+            a,
+            b
+        );
+
+
+    const wrongSignInverse =
+
+        b >
+        0
+
+            ? "f⁻¹(x) = (x + "
+
+                +
+
+                b
+
+                +
+
+                ") ÷ "
+
+                +
+
+                a
+
+            : "f⁻¹(x) = (x − "
+
+                +
+
+                Math.abs(
+                    b
+                )
+
+                +
+
+                ") ÷ "
+
+                +
+
+                a;
+
+
+    const unchangedFunction =
+
+        "f⁻¹(x) = "
+
+        +
+
+        formatLinear(
+            a,
+            b
+        );
+
+
+    const wrongDenominator =
+
+        b >
+        0
+
+            ? "f⁻¹(x) = (x − "
+
+                +
+
+                b
+
+                +
+
+                ") ÷ "
+
+                +
+
+                (-a)
+
+            : "f⁻¹(x) = (x + "
+
+                +
+
+                Math.abs(
+                    b
+                )
+
+                +
+
+                ") ÷ "
+
+                +
+
+                (-a);
+
+
+    const inverseOptions =
+        shuffle(
+
+            random,
+
+            [
+                correctInverse,
+                wrongSignInverse,
+                unchangedFunction,
+                wrongDenominator
+            ]
+
+        );
+
+
+    const inverseCorrectIndex =
+        inverseOptions.indexOf(
+            correctInverse
+        );
+
+
+    const caseA =
+        choose(
+
+            random,
+
+            [
+                -4,
+                -3,
+                -2,
+                -1,
+                1,
+                2,
+                3,
+                4
+            ]
+
+        );
+
+
+    const caseB =
+        a *
+        caseA
+        +
+        b;
+
+
+    const secondA =
+
+        caseA
+
+        +
+
+        (
+            caseA >=
+            0
+
+                ? 1
+
+                : -1
+        );
+
+
+    const secondB =
+        a *
+        secondA
+        +
+        b;
+
+
+    const faultyType =
+        choose(
+
+            random,
+
+            [
+                "orderedPair",
+                "table",
+                "graph",
+                "equation"
+            ]
+
+        );
+
+
+    const evidence = {
+
+
         orderedPair: {
-          label: "Clue A — Ordered Pair",
 
-          correctHtml: `
-            <p>
-              The point (${caseA}, ${caseB}) on the original
-              function becomes (${caseB}, ${caseA}) on the
-              inverse.
-            </p>
-          `,
+            label:
+                "Clue A — Ordered Pair",
 
-          faultyHtml: `
-            <p>
-              The point (${caseA}, ${caseB}) on the original
-              function stays (${caseA}, ${caseB}) on the
-              inverse.
-            </p>
-          `,
+            correctHtml:
 
-          correction:
-            `(${caseA}, ${caseB}) becomes (${caseB}, ${caseA})`
+                "<p>The point ("
+
+                +
+
+                caseA
+
+                +
+
+                ", "
+
+                +
+
+                caseB
+
+                +
+
+                ") on the original function becomes ("
+
+                +
+
+                caseB
+
+                +
+
+                ", "
+
+                +
+
+                caseA
+
+                +
+
+                ") on the inverse.</p>",
+
+            faultyHtml:
+
+                "<p>The point ("
+
+                +
+
+                caseA
+
+                +
+
+                ", "
+
+                +
+
+                caseB
+
+                +
+
+                ") on the original function stays ("
+
+                +
+
+                caseA
+
+                +
+
+                ", "
+
+                +
+
+                caseB
+
+                +
+
+                ") on the inverse.</p>",
+
+            correction:
+
+                "("
+
+                +
+
+                caseA
+
+                +
+
+                ", "
+
+                +
+
+                caseB
+
+                +
+
+                ") becomes ("
+
+                +
+
+                caseB
+
+                +
+
+                ", "
+
+                +
+
+                caseA
+
+                +
+
+                ")"
+
         },
+
 
         table: {
-          label: "Clue B — Table",
 
-          correctHtml: `
-            <table aria-label="Correct inverse table clue">
-              <thead>
-                <tr>
-                  <th>Original x</th>
-                  <th>Original f(x)</th>
-                  <th>Inverse x</th>
-                  <th>Inverse f⁻¹(x)</th>
-                </tr>
-              </thead>
+            label:
+                "Clue B — Table",
 
-              <tbody>
-                <tr>
-                  <td>${caseA}</td>
-                  <td>${caseB}</td>
-                  <td>${caseB}</td>
-                  <td>${caseA}</td>
-                </tr>
+            correctHtml:
 
-                <tr>
-                  <td>${secondA}</td>
-                  <td>${secondB}</td>
-                  <td>${secondB}</td>
-                  <td>${secondA}</td>
-                </tr>
-              </tbody>
-            </table>
-          `,
+                '<table aria-label="Correct inverse table clue">'
 
-          faultyHtml: `
-            <table aria-label="Incorrect inverse table clue">
-              <thead>
-                <tr>
-                  <th>Original x</th>
-                  <th>Original f(x)</th>
-                  <th>Inverse x</th>
-                  <th>Inverse f⁻¹(x)</th>
-                </tr>
-              </thead>
+                +
 
-              <tbody>
-                <tr>
-                  <td>${caseA}</td>
-                  <td>${caseB}</td>
-                  <td>${caseA}</td>
-                  <td>${caseB}</td>
-                </tr>
+                "<thead><tr>"
 
-                <tr>
-                  <td>${secondA}</td>
-                  <td>${secondB}</td>
-                  <td>${secondA}</td>
-                  <td>${secondB}</td>
-                </tr>
-              </tbody>
-            </table>
-          `,
+                +
 
-          correction:
-            "The inverse table must switch each input and output."
+                "<th>Original x</th>"
+
+                +
+
+                "<th>Original f(x)</th>"
+
+                +
+
+                "<th>Inverse x</th>"
+
+                +
+
+                "<th>Inverse f⁻¹(x)</th>"
+
+                +
+
+                "</tr></thead>"
+
+                +
+
+                "<tbody>"
+
+                +
+
+                "<tr>"
+
+                +
+
+                "<td>" +
+                caseA +
+                "</td>"
+
+                +
+
+                "<td>" +
+                caseB +
+                "</td>"
+
+                +
+
+                "<td>" +
+                caseB +
+                "</td>"
+
+                +
+
+                "<td>" +
+                caseA +
+                "</td>"
+
+                +
+
+                "</tr>"
+
+                +
+
+                "<tr>"
+
+                +
+
+                "<td>" +
+                secondA +
+                "</td>"
+
+                +
+
+                "<td>" +
+                secondB +
+                "</td>"
+
+                +
+
+                "<td>" +
+                secondB +
+                "</td>"
+
+                +
+
+                "<td>" +
+                secondA +
+                "</td>"
+
+                +
+
+                "</tr>"
+
+                +
+
+                "</tbody></table>",
+
+            faultyHtml:
+
+                '<table aria-label="Incorrect inverse table clue">'
+
+                +
+
+                "<thead><tr>"
+
+                +
+
+                "<th>Original x</th>"
+
+                +
+
+                "<th>Original f(x)</th>"
+
+                +
+
+                "<th>Inverse x</th>"
+
+                +
+
+                "<th>Inverse f⁻¹(x)</th>"
+
+                +
+
+                "</tr></thead>"
+
+                +
+
+                "<tbody>"
+
+                +
+
+                "<tr>"
+
+                +
+
+                "<td>" +
+                caseA +
+                "</td>"
+
+                +
+
+                "<td>" +
+                caseB +
+                "</td>"
+
+                +
+
+                "<td>" +
+                caseA +
+                "</td>"
+
+                +
+
+                "<td>" +
+                caseB +
+                "</td>"
+
+                +
+
+                "</tr>"
+
+                +
+
+                "<tr>"
+
+                +
+
+                "<td>" +
+                secondA +
+                "</td>"
+
+                +
+
+                "<td>" +
+                secondB +
+                "</td>"
+
+                +
+
+                "<td>" +
+                secondA +
+                "</td>"
+
+                +
+
+                "<td>" +
+                secondB +
+                "</td>"
+
+                +
+
+                "</tr>"
+
+                +
+
+                "</tbody></table>",
+
+            correction:
+                "The inverse table must switch each input and output."
+
         },
+
 
         graph: {
-          label: "Clue C — Graph",
 
-          correctHtml: `
-            <div class="graph-wrap">
-              <svg
-                viewBox="0 0 420 300"
-                role="img"
-                aria-label="A function and inverse shown as reflections across y equals x."
-              >
-                <rect
-                  width="420"
-                  height="300"
-                  fill="#ffffff"
-                ></rect>
+            label:
+                "Clue C — Graph",
 
-                <g stroke="#dce6ec" stroke-width="1">
-                  ${Array.from(
-                    { length: 9 },
-                    (_, i) =>
-                      `<line
-                        x1="${30 + i * 45}"
-                        y1="20"
-                        x2="${30 + i * 45}"
-                        y2="280"
-                      ></line>`
-                  ).join("")}
+            correctHtml:
+                buildCorrectGraphHtml(),
 
-                  ${Array.from(
-                    { length: 7 },
-                    (_, i) =>
-                      `<line
-                        x1="20"
-                        y1="${15 + i * 45}"
-                        x2="400"
-                        y2="${15 + i * 45}"
-                      ></line>`
-                  ).join("")}
-                </g>
+            faultyHtml:
+                buildFaultyGraphHtml(),
 
-                <line
-                  x1="210"
-                  y1="20"
-                  x2="210"
-                  y2="280"
-                  stroke="#1f2933"
-                  stroke-width="2"
-                ></line>
+            correction:
+                "Inverse graphs reflect across y = x."
 
-                <line
-                  x1="20"
-                  y1="150"
-                  x2="400"
-                  y2="150"
-                  stroke="#1f2933"
-                  stroke-width="2"
-                ></line>
-
-                <line
-                  x1="80"
-                  y1="280"
-                  x2="340"
-                  y2="20"
-                  stroke="#b53b3b"
-                  stroke-width="3"
-                  stroke-dasharray="8 7"
-                ></line>
-
-                <line
-                  x1="155"
-                  y1="270"
-                  x2="245"
-                  y2="55"
-                  stroke="#7f8c96"
-                  stroke-width="5"
-                  stroke-linecap="round"
-                ></line>
-
-                <line
-                  x1="90"
-                  y1="205"
-                  x2="305"
-                  y2="115"
-                  stroke="#2f80a8"
-                  stroke-width="5"
-                  stroke-linecap="round"
-                ></line>
-
-                <text
-                  x="345"
-                  y="34"
-                  fill="#b53b3b"
-                  font-size="15"
-                >
-                  y = x
-                </text>
-              </svg>
-            </div>
-
-            <p>
-              The graphs are reflections across
-              <strong>y = x</strong>.
-            </p>
-          `,
-
-          faultyHtml: `
-            <div class="graph-wrap">
-              <svg
-                viewBox="0 0 420 300"
-                role="img"
-                aria-label="Graphs incorrectly described as reflections across the x-axis."
-              >
-                <rect
-                  width="420"
-                  height="300"
-                  fill="#ffffff"
-                ></rect>
-
-                <g stroke="#dce6ec" stroke-width="1">
-                  ${Array.from(
-                    { length: 9 },
-                    (_, i) =>
-                      `<line
-                        x1="${30 + i * 45}"
-                        y1="20"
-                        x2="${30 + i * 45}"
-                        y2="280"
-                      ></line>`
-                  ).join("")}
-
-                  ${Array.from(
-                    { length: 7 },
-                    (_, i) =>
-                      `<line
-                        x1="20"
-                        y1="${15 + i * 45}"
-                        x2="400"
-                        y2="${15 + i * 45}"
-                      ></line>`
-                  ).join("")}
-                </g>
-
-                <line
-                  x1="210"
-                  y1="20"
-                  x2="210"
-                  y2="280"
-                  stroke="#1f2933"
-                  stroke-width="2"
-                ></line>
-
-                <line
-                  x1="20"
-                  y1="150"
-                  x2="400"
-                  y2="150"
-                  stroke="#b53b3b"
-                  stroke-width="3"
-                  stroke-dasharray="8 7"
-                ></line>
-
-                <line
-                  x1="90"
-                  y1="260"
-                  x2="320"
-                  y2="50"
-                  stroke="#7f8c96"
-                  stroke-width="5"
-                  stroke-linecap="round"
-                ></line>
-
-                <line
-                  x1="90"
-                  y1="40"
-                  x2="320"
-                  y2="250"
-                  stroke="#2f80a8"
-                  stroke-width="5"
-                  stroke-linecap="round"
-                ></line>
-
-                <text
-                  x="330"
-                  y="143"
-                  fill="#b53b3b"
-                  font-size="15"
-                >
-                  x-axis
-                </text>
-              </svg>
-            </div>
-
-            <p>
-              The graphs are reflections across the x-axis.
-            </p>
-          `,
-
-          correction:
-            "Inverse graphs reflect across y = x."
         },
 
+
         equation: {
-          label: "Clue D — Equation",
 
-          correctHtml: `
-            <p style="font-size: 1.08rem;">
-              <strong>${correctInverse}</strong>
-            </p>
-          `,
+            label:
+                "Clue D — Equation",
 
-          faultyHtml: `
-            <p style="font-size: 1.08rem;">
-              <strong>${wrongSignInverse}</strong>
-            </p>
-          `,
+            correctHtml:
 
-          correction: correctInverse
+                '<p style="font-size:1.08rem;"><strong>'
+
+                +
+
+                correctInverse
+
+                +
+
+                "</strong></p>",
+
+            faultyHtml:
+
+                '<p style="font-size:1.08rem;"><strong>'
+
+                +
+
+                wrongSignInverse
+
+                +
+
+                "</strong></p>",
+
+            correction:
+                correctInverse
+
         }
-      };
 
-      const clueOrder = [
+    };
+
+
+    const clueOrder = [
+
         "orderedPair",
         "table",
         "graph",
         "equation"
-      ];
 
-      const renderedEvidence =
-        clueOrder.map((type, index) => ({
-          type,
-          title: evidence[type].label,
+    ];
 
-          html:
-            type === faultyType
-              ? evidence[type].faultyHtml
-              : evidence[type].correctHtml,
 
-          displayLabel:
-            `Clue ${String.fromCharCode(65 + index)}`
-        }));
+    const renderedEvidence =
+        clueOrder.map(
 
-      const faultyIndex =
-        clueOrder.indexOf(faultyType);
+            function (
+                type,
+                index
+            ) {
 
-      const correctionOptions = shuffle(
-        random,
-        [
-          evidence[faultyType].correction,
-          "Keep every input and output in the same position.",
-          "An inverse graph reflects across the x-axis.",
-          "An inverse is the reciprocal of the original function."
-        ]
-      );
+                return {
 
-      const correctionCorrectIndex =
-        correctionOptions.indexOf(
-          evidence[faultyType].correction
+                    type:
+                        type,
+
+                    title:
+                        evidence[
+                            type
+                        ].label,
+
+                    html:
+
+                        type ===
+                        faultyType
+
+                            ? evidence[
+                                type
+                            ].faultyHtml
+
+                            : evidence[
+                                type
+                            ].correctHtml,
+
+                    displayLabel:
+
+                        "Clue "
+
+                        +
+
+                        String.fromCharCode(
+                            65 +
+                            index
+                        )
+
+                };
+
+            }
+
         );
 
-      return {
-        a,
-        b,
+
+    const faultyIndex =
+        clueOrder.indexOf(
+            faultyType
+        );
+
+
+    const correctionOptions =
+        shuffle(
+
+            random,
+
+            [
+                evidence[
+                    faultyType
+                ].correction,
+
+                "Keep every input and output in the same position.",
+
+                "An inverse graph reflects across the x-axis.",
+
+                "An inverse is the reciprocal of the original function."
+            ]
+
+        );
+
+
+    const correctionCorrectIndex =
+        correctionOptions.indexOf(
+
+            evidence[
+                faultyType
+            ].correction
+
+        );
+
+
+    return {
+
+        a:
+            a,
+
+        b:
+            b,
+
         functionText:
-          `f(x) = ${formatLinear(a, b)}`,
-        correctInverse,
-        inverseOptions,
-        inverseCorrectIndex,
-        inputValue,
-        outputValue,
-        renderedEvidence,
-        faultyIndex,
-        correctionOptions,
-        correctionCorrectIndex
-      };
-    }
 
-    function resetState() {
-      state.firstName = "";
-      state.lastName = "";
-      state.fullName = "";
-      state.seed = 0;
-      state.assignmentId = "";
-      state.storageKey = "";
-      state.generated = null;
-      state.problemOneComplete = false;
-      state.problemTwoComplete = false;
-      state.selectedInverseIndex = null;
-      state.selectedFaultyIndex = null;
-      state.selectedCorrectionIndex = null;
-      state.autoScore = 0;
+            "f(x) = "
 
-      stepOneInput.value = "";
-      stepTwoInput.value = "";
-      valueCheckInput.value = "";
-      problemOneExplanation.value = "";
-      problemTwoExplanation.value = "";
+            +
 
-      clearFeedback(problemOneFeedback);
-      clearFeedback(problemTwoFeedback);
-    }
+            formatLinear(
+                a,
+                b
+            ),
 
-    function saveProgress() {
-      if (!state.storageKey || !state.generated) {
-        return;
-      }
+        correctInverse:
+            correctInverse,
 
-      const data = {
-        firstName: state.firstName,
-        lastName: state.lastName,
-        fullName: state.fullName,
-        seed: state.seed,
-        assignmentId: state.assignmentId,
-        generated: state.generated,
-        problemOneComplete:
-          state.problemOneComplete,
-        problemTwoComplete:
-          state.problemTwoComplete,
-        selectedInverseIndex:
-          state.selectedInverseIndex,
-        selectedFaultyIndex:
-          state.selectedFaultyIndex,
-        selectedCorrectionIndex:
-          state.selectedCorrectionIndex,
-        stepOneInput:
-          stepOneInput.value,
-        stepTwoInput:
-          stepTwoInput.value,
-        valueCheckInput:
-          valueCheckInput.value,
-        problemOneExplanation:
-          problemOneExplanation.value,
-        problemTwoExplanation:
-          problemTwoExplanation.value
-      };
+        inverseOptions:
+            inverseOptions,
 
-      localStorage.setItem(
-        state.storageKey,
-        JSON.stringify(data)
-      );
-    }
+        inverseCorrectIndex:
+            inverseCorrectIndex,
 
-    function restoreSavedProgress(saved) {
-      state.firstName =
-        saved.firstName || state.firstName;
+        inputValue:
+            inputValue,
 
-      state.lastName =
-        saved.lastName || state.lastName;
+        outputValue:
+            outputValue,
 
-      state.fullName =
-        saved.fullName || state.fullName;
+        renderedEvidence:
+            renderedEvidence,
 
-      state.seed =
-        saved.seed || state.seed;
+        faultyIndex:
+            faultyIndex,
 
-      state.assignmentId =
-        saved.assignmentId ||
-        state.assignmentId;
+        correctionOptions:
+            correctionOptions,
 
-      state.generated =
-        saved.generated ||
-        state.generated;
+        correctionCorrectIndex:
+            correctionCorrectIndex
 
-      state.problemOneComplete =
-        Boolean(saved.problemOneComplete);
+    };
 
-      state.problemTwoComplete =
-        Boolean(saved.problemTwoComplete);
+}
 
-      state.selectedInverseIndex =
-        Number.isInteger(
-          saved.selectedInverseIndex
-        )
-          ? saved.selectedInverseIndex
-          : null;
 
-      state.selectedFaultyIndex =
-        Number.isInteger(
-          saved.selectedFaultyIndex
-        )
-          ? saved.selectedFaultyIndex
-          : null;
+function buildCorrectGraphHtml() {
 
-      state.selectedCorrectionIndex =
-        Number.isInteger(
-          saved.selectedCorrectionIndex
-        )
-          ? saved.selectedCorrectionIndex
-          : null;
+    return `
+        <div class="graph-wrap">
 
-      renderAssignment();
+            <svg
+                viewBox="0 0 420 300"
+                role="img"
+                aria-label="A function and inverse shown as reflections across y equals x."
+            >
 
-      stepOneInput.value =
-        saved.stepOneInput || "";
+                <rect
+                    width="420"
+                    height="300"
+                    fill="#ffffff"
+                ></rect>
 
-      stepTwoInput.value =
-        saved.stepTwoInput || "";
+                <g
+                    stroke="#dce6ec"
+                    stroke-width="1"
+                >
 
-      valueCheckInput.value =
-        saved.valueCheckInput || "";
+                    ${Array.from(
+                        {length:9},
+                        function(_,i) {
+                            return `
+                                <line
+                                    x1="${30 + i * 45}"
+                                    y1="20"
+                                    x2="${30 + i * 45}"
+                                    y2="280"
+                                ></line>
+                            `;
+                        }
+                    ).join("")}
 
-      problemOneExplanation.value =
-        saved.problemOneExplanation || "";
+                    ${Array.from(
+                        {length:7},
+                        function(_,i) {
+                            return `
+                                <line
+                                    x1="20"
+                                    y1="${15 + i * 45}"
+                                    x2="400"
+                                    y2="${15 + i * 45}"
+                                ></line>
+                            `;
+                        }
+                    ).join("")}
 
-      problemTwoExplanation.value =
-        saved.problemTwoExplanation || "";
+                </g>
 
-      restoreSelections();
-      updateProgress();
+                <line
+                    x1="210"
+                    y1="20"
+                    x2="210"
+                    y2="280"
+                    stroke="#1f2933"
+                    stroke-width="2"
+                ></line>
 
-      if (
-        state.problemOneComplete &&
-        state.problemTwoComplete
-      ) {
-        buildSummary();
-        summaryPanel.classList.remove("hidden");
-      }
-    }
+                <line
+                    x1="20"
+                    y1="150"
+                    x2="400"
+                    y2="150"
+                    stroke="#1f2933"
+                    stroke-width="2"
+                ></line>
 
-    function startAssignment() {
-      const firstName =
-        firstNameInput.value.trim();
+                <line
+                    x1="80"
+                    y1="280"
+                    x2="340"
+                    y2="20"
+                    stroke="#b53b3b"
+                    stroke-width="3"
+                    stroke-dasharray="8 7"
+                ></line>
 
-      const lastName =
-        lastNameInput.value.trim();
+                <line
+                    x1="155"
+                    y1="270"
+                    x2="245"
+                    y2="55"
+                    stroke="#7f8c96"
+                    stroke-width="5"
+                    stroke-linecap="round"
+                ></line>
 
-      if (!firstName || !lastName) {
+                <line
+                    x1="90"
+                    y1="205"
+                    x2="305"
+                    y2="115"
+                    stroke="#2f80a8"
+                    stroke-width="5"
+                    stroke-linecap="round"
+                ></line>
+
+                <text
+                    x="345"
+                    y="34"
+                    fill="#b53b3b"
+                    font-size="15"
+                >
+                    y = x
+                </text>
+
+            </svg>
+
+        </div>
+
+        <p>
+            The graphs are reflections across
+            <strong>y = x</strong>.
+        </p>
+    `;
+
+}
+
+
+function buildFaultyGraphHtml() {
+
+    return `
+        <div class="graph-wrap">
+
+            <svg
+                viewBox="0 0 420 300"
+                role="img"
+                aria-label="Graphs incorrectly described as reflections across the x-axis."
+            >
+
+                <rect
+                    width="420"
+                    height="300"
+                    fill="#ffffff"
+                ></rect>
+
+                <g
+                    stroke="#dce6ec"
+                    stroke-width="1"
+                >
+
+                    ${Array.from(
+                        {length:9},
+                        function(_,i) {
+                            return `
+                                <line
+                                    x1="${30 + i * 45}"
+                                    y1="20"
+                                    x2="${30 + i * 45}"
+                                    y2="280"
+                                ></line>
+                            `;
+                        }
+                    ).join("")}
+
+                    ${Array.from(
+                        {length:7},
+                        function(_,i) {
+                            return `
+                                <line
+                                    x1="20"
+                                    y1="${15 + i * 45}"
+                                    x2="400"
+                                    y2="${15 + i * 45}"
+                                ></line>
+                            `;
+                        }
+                    ).join("")}
+
+                </g>
+
+                <line
+                    x1="210"
+                    y1="20"
+                    x2="210"
+                    y2="280"
+                    stroke="#1f2933"
+                    stroke-width="2"
+                ></line>
+
+                <line
+                    x1="20"
+                    y1="150"
+                    x2="400"
+                    y2="150"
+                    stroke="#b53b3b"
+                    stroke-width="3"
+                    stroke-dasharray="8 7"
+                ></line>
+
+                <line
+                    x1="90"
+                    y1="260"
+                    x2="320"
+                    y2="50"
+                    stroke="#7f8c96"
+                    stroke-width="5"
+                    stroke-linecap="round"
+                ></line>
+
+                <line
+                    x1="90"
+                    y1="40"
+                    x2="320"
+                    y2="250"
+                    stroke="#2f80a8"
+                    stroke-width="5"
+                    stroke-linecap="round"
+                ></line>
+
+                <text
+                    x="330"
+                    y="143"
+                    fill="#b53b3b"
+                    font-size="15"
+                >
+                    x-axis
+                </text>
+
+            </svg>
+
+        </div>
+
+        <p>
+            The graphs are reflections across the x-axis.
+        </p>
+    `;
+
+}
+
+
+/* =========================================================
+   START / RESTORE
+========================================================= */
+
+function startAssignment() {
+
+    const firstName =
+        firstNameInput
+            .value
+            .trim();
+
+
+    const lastName =
+        lastNameInput
+            .value
+            .trim();
+
+
+    if (
+        !firstName
+        ||
+        !lastName
+    ) {
+
         welcomeFeedback.className =
-          "feedback incorrect";
+            "feedback incorrect";
+
 
         welcomeFeedback.innerHTML =
-          "<strong>Enter both your first and last name.</strong>";
+            "<strong>Enter both your first and last name.</strong>";
+
 
         return;
-      }
 
-      const normalizedName =
-        `${firstName.toLowerCase()}|${lastName.toLowerCase()}`;
+    }
 
-      const seed =
-        hashString(normalizedName);
 
-      const generatedAssignmentId =
-        buildAssignmentId(seed);
+    const normalizedName =
 
-      const studentStorageKey =
-        getStorageKey(generatedAssignmentId);
+        firstName
+            .toLowerCase()
 
-      state.firstName = firstName;
-      state.lastName = lastName;
-      state.fullName =
-        `${firstName} ${lastName}`;
-      state.seed = seed;
-      state.assignmentId =
+        +
+
+        "|"
+
+        +
+
+        lastName
+            .toLowerCase();
+
+
+    const seed =
+        hashString(
+            normalizedName
+        );
+
+
+    const generatedAssignmentId =
+        buildAssignmentId(
+            seed
+        );
+
+
+    const studentStorageKey =
+        getStorageKey(
+            generatedAssignmentId
+        );
+
+
+    state.firstName =
+        firstName;
+
+
+    state.lastName =
+        lastName;
+
+
+    state.fullName =
+
+        firstName
+
+        +
+
+        " "
+
+        +
+
+        lastName;
+
+
+    state.seed =
+        seed;
+
+
+    state.assignmentId =
         generatedAssignmentId;
-      state.storageKey =
+
+
+    state.storageKey =
         studentStorageKey;
-      state.generated =
-        generateAssignment(seed);
 
-      const savedText =
-        localStorage.getItem(studentStorageKey);
-
-      clearFeedback(welcomeFeedback);
-
-      if (savedText) {
-        try {
-          const saved =
-            JSON.parse(savedText);
-
-          restoreSavedProgress(saved);
-
-          welcomePanel.classList.add("hidden");
-
-          assignmentHeader
-            .scrollIntoView({
-              behavior: "smooth"
-            });
-
-          return;
-        } catch (error) {
-          console.warn(
-            "Saved student work could not be restored.",
-            error
-          );
-
-          localStorage.removeItem(
-            studentStorageKey
-          );
-        }
-      }
-
-      state.problemOneComplete = false;
-      state.problemTwoComplete = false;
-      state.selectedInverseIndex = null;
-      state.selectedFaultyIndex = null;
-      state.selectedCorrectionIndex = null;
-
-      renderAssignment();
-      saveProgress();
-
-      assignmentHeader.scrollIntoView({
-        behavior: "smooth"
-      });
-    }
-
-    function renderAssignment() {
-      welcomePanel.classList.add("hidden");
-      assignmentHeader.classList.remove("hidden");
-      problemOnePanel.classList.remove("hidden");
-      problemTwoPanel.classList.remove("hidden");
-      summaryPanel.classList.add("hidden");
-
-      studentDisplayName.textContent =
-        state.fullName;
-
-      assignmentId.textContent =
-        `Assignment ID: ${state.assignmentId}`;
-
-      generatedFunction.innerHTML =
-        `<strong>${state.generated.functionText}</strong>`;
-
-      valueCheckPrompt.innerHTML = `
-        The original function maps
-        <strong>${state.generated.inputValue}</strong>
-        to
-        <strong>${state.generated.outputValue}</strong>.
-        Find
-        <strong>
-          f<sup>−1</sup>(${state.generated.outputValue})
-        </strong>.
-      `;
-
-      renderInverseChoices();
-      renderCaseFile();
-      updateProgress();
-    }
-
-    function renderInverseChoices() {
-      inverseChoices.innerHTML = "";
-
-      state.generated.inverseOptions
-        .forEach((text, index) => {
-          const button =
-            document.createElement("button");
-
-          button.type = "button";
-          button.className = "choice-btn";
-          button.textContent = text;
-          button.setAttribute(
-            "aria-pressed",
-            "false"
-          );
-
-          button.addEventListener(
-            "click",
-            () => {
-              state.selectedInverseIndex =
-                index;
-
-              setSelectedButton(
-                inverseChoices,
-                index
-              );
-
-              clearFeedback(
-                problemOneFeedback
-              );
-
-              saveProgress();
-            }
-          );
-
-          inverseChoices.appendChild(button);
-        });
-    }
-
-    function renderCaseFile() {
-      caseFunction.innerHTML = `
-        Original function:
-        <strong>${state.generated.functionText}</strong>
-      `;
-
-      evidenceGrid.innerHTML = "";
-
-      state.generated.renderedEvidence
-        .forEach(item => {
-          const card =
-            document.createElement("div");
-
-          card.className =
-            "evidence-card";
-
-          card.innerHTML = `
-            <h3>${item.title}</h3>
-            ${item.html}
-          `;
-
-          evidenceGrid.appendChild(card);
-        });
-
-      faultyClueChoices.innerHTML = "";
-
-      state.generated.renderedEvidence
-        .forEach((item, index) => {
-          const button =
-            document.createElement("button");
-
-          button.type = "button";
-          button.className = "choice-btn";
-          button.textContent =
-            item.displayLabel;
-
-          button.setAttribute(
-            "aria-pressed",
-            "false"
-          );
-
-          button.addEventListener(
-            "click",
-            () => {
-              state.selectedFaultyIndex =
-                index;
-
-              setSelectedButton(
-                faultyClueChoices,
-                index
-              );
-
-              clearFeedback(
-                problemTwoFeedback
-              );
-
-              saveProgress();
-            }
-          );
-
-          faultyClueChoices
-            .appendChild(button);
-        });
-
-      correctionChoices.innerHTML = "";
-
-      state.generated.correctionOptions
-        .forEach((text, index) => {
-          const button =
-            document.createElement("button");
-
-          button.type = "button";
-          button.className = "choice-btn";
-          button.textContent = text;
-
-          button.setAttribute(
-            "aria-pressed",
-            "false"
-          );
-
-          button.addEventListener(
-            "click",
-            () => {
-              state.selectedCorrectionIndex =
-                index;
-
-              setSelectedButton(
-                correctionChoices,
-                index
-              );
-
-              clearFeedback(
-                problemTwoFeedback
-              );
-
-              saveProgress();
-            }
-          );
-
-          correctionChoices
-            .appendChild(button);
-        });
-    }
-
-    function setSelectedButton(
-      container,
-      selectedIndex
-    ) {
-      const buttons =
-        container.querySelectorAll(
-          ".choice-btn"
-        );
-
-      buttons.forEach(
-        (button, index) => {
-          const selected =
-            index === selectedIndex;
-
-          button.classList.toggle(
-            "selected",
-            selected
-          );
-
-          button.setAttribute(
-            "aria-pressed",
-            String(selected)
-          );
-        }
-      );
-    }
-
-    function restoreSelections() {
-      if (
-        Number.isInteger(
-          state.selectedInverseIndex
-        )
-      ) {
-        setSelectedButton(
-          inverseChoices,
-          state.selectedInverseIndex
-        );
-      }
-
-      if (
-        Number.isInteger(
-          state.selectedFaultyIndex
-        )
-      ) {
-        setSelectedButton(
-          faultyClueChoices,
-          state.selectedFaultyIndex
-        );
-      }
-
-      if (
-        Number.isInteger(
-          state.selectedCorrectionIndex
-        )
-      ) {
-        setSelectedButton(
-          correctionChoices,
-          state.selectedCorrectionIndex
-        );
-      }
-    }
-
-    function clearFeedback(element) {
-      element.className = "feedback";
-      element.innerHTML = "";
-    }
-
-    function checkProblemOne() {
-      const expectedStepOne =
-        normalizeText(
-          `y=${formatLinear(
-            state.generated.a,
-            state.generated.b
-          )}`
-        );
-
-      const expectedStepTwo =
-        normalizeText(
-          `x=${formatLinear(
-            state.generated.a,
-            state.generated.b,
-            "y"
-          )}`
-        );
-
-      const stepOneCorrect =
-        normalizeText(
-          stepOneInput.value
-        ) === expectedStepOne;
-
-      const stepTwoCorrect =
-        normalizeText(
-          stepTwoInput.value
-        ) === expectedStepTwo;
-
-      const inverseCorrect =
-        state.selectedInverseIndex ===
-        state.generated.inverseCorrectIndex;
-
-      const valueCorrect =
-        Number(
-          valueCheckInput.value.trim()
-        ) === state.generated.inputValue;
-
-      const explanationComplete =
-        problemOneExplanation
-          .value
-          .trim()
-          .length >= 20;
-
-      if (
-        !stepOneInput.value.trim() ||
-        !stepTwoInput.value.trim() ||
-        !valueCheckInput.value.trim() ||
-        state.selectedInverseIndex === null ||
-        !problemOneExplanation.value.trim()
-      ) {
-        problemOneFeedback.className =
-          "feedback incorrect";
-
-        problemOneFeedback.innerHTML =
-          "<strong>Complete every part of Problem 1 before checking.</strong>";
-
-        return;
-      }
-
-      if (
-        stepOneCorrect &&
-        stepTwoCorrect &&
-        inverseCorrect &&
-        valueCorrect &&
-        explanationComplete
-      ) {
-        state.problemOneComplete = true;
-
-        problemOneFeedback.className =
-          "feedback correct";
-
-        problemOneFeedback.innerHTML = `
-          <strong>Problem 1 complete.</strong>
-          Your algebraic steps, inverse equation,
-          and inverse value are correct. Your
-          explanation will be reviewed by your teacher.
-        `;
-      } else {
-        state.problemOneComplete = false;
-
-        const reminders = [];
-
-        if (!stepOneCorrect) {
-          reminders.push(
-            "Rewrite the original equation exactly using y."
-          );
-        }
-
-        if (!stepTwoCorrect) {
-          reminders.push(
-            "Switch x and y without changing the operations."
-          );
-        }
-
-        if (!inverseCorrect) {
-          reminders.push(
-            "Solve the switched equation for y."
-          );
-        }
-
-        if (!valueCorrect) {
-          reminders.push(
-            "Reverse the known input-output pair."
-          );
-        }
-
-        if (!explanationComplete) {
-          reminders.push(
-            "Write at least one complete sentence."
-          );
-        }
-
-        problemOneFeedback.className =
-          "feedback incorrect";
-
-        problemOneFeedback.innerHTML = `
-          <strong>Review Problem 1.</strong>
-          <ul>
-            ${reminders
-              .map(
-                item => `<li>${item}</li>`
-              )
-              .join("")}
-          </ul>
-        `;
-      }
-
-      updateProgress();
-      saveProgress();
-      showSummaryIfComplete();
-    }
-
-    function checkProblemTwo() {
-      const faultyCorrect =
-        state.selectedFaultyIndex ===
-        state.generated.faultyIndex;
-
-      const correctionCorrect =
-        state.selectedCorrectionIndex ===
-        state.generated.correctionCorrectIndex;
-
-      const explanationComplete =
-        problemTwoExplanation
-          .value
-          .trim()
-          .length >= 25;
-
-      if (
-        state.selectedFaultyIndex === null ||
-        state.selectedCorrectionIndex === null ||
-        !problemTwoExplanation.value.trim()
-      ) {
-        problemTwoFeedback.className =
-          "feedback incorrect";
-
-        problemTwoFeedback.innerHTML =
-          "<strong>Complete every part of Problem 2 before checking.</strong>";
-
-        return;
-      }
-
-      if (
-        faultyCorrect &&
-        correctionCorrect &&
-        explanationComplete
-      ) {
-        state.problemTwoComplete = true;
-
-        problemTwoFeedback.className =
-          "feedback correct";
-
-        problemTwoFeedback.innerHTML = `
-          <strong>Problem 2 complete.</strong>
-          You identified and corrected the faulty
-          representation. Your explanation will be
-          reviewed by your teacher.
-        `;
-      } else {
-        state.problemTwoComplete = false;
-
-        const reminders = [];
-
-        if (!faultyCorrect) {
-          reminders.push(
-            "Compare every clue with the rule that inverse inputs and outputs switch."
-          );
-        }
-
-        if (!correctionCorrect) {
-          reminders.push(
-            "Choose the correction that makes the clue match the inverse relationship."
-          );
-        }
-
-        if (!explanationComplete) {
-          reminders.push(
-            "Write at least one or two complete sentences."
-          );
-        }
-
-        problemTwoFeedback.className =
-          "feedback incorrect";
-
-        problemTwoFeedback.innerHTML = `
-          <strong>Review the Final Case File.</strong>
-          <ul>
-            ${reminders
-              .map(
-                item => `<li>${item}</li>`
-              )
-              .join("")}
-          </ul>
-        `;
-      }
-
-      updateProgress();
-      saveProgress();
-      showSummaryIfComplete();
-    }
-
-    function calculateScore() {
-      let score = 0;
-
-      const expectedStepOne =
-        normalizeText(
-          `y=${formatLinear(
-            state.generated.a,
-            state.generated.b
-          )}`
-        );
-
-      const expectedStepTwo =
-        normalizeText(
-          `x=${formatLinear(
-            state.generated.a,
-            state.generated.b,
-            "y"
-          )}`
-        );
-
-      if (
-        normalizeText(
-          stepOneInput.value
-        ) === expectedStepOne
-      ) {
-        score += 1;
-      }
-
-      if (
-        normalizeText(
-          stepTwoInput.value
-        ) === expectedStepTwo
-      ) {
-        score += 1;
-      }
-
-      if (
-        state.selectedInverseIndex ===
-        state.generated.inverseCorrectIndex
-      ) {
-        score += 1;
-      }
-
-      if (
-        Number(
-          valueCheckInput.value.trim()
-        ) === state.generated.inputValue
-      ) {
-        score += 1;
-      }
-
-      if (
-        state.selectedFaultyIndex ===
-        state.generated.faultyIndex
-      ) {
-        score += 1;
-      }
-
-      if (
-        state.selectedCorrectionIndex ===
-        state.generated.correctionCorrectIndex
-      ) {
-        score += 1;
-      }
-
-      return score;
-    }
-
-    function updateProgress() {
-      const completed =
-        Number(state.problemOneComplete) +
-        Number(state.problemTwoComplete);
-
-      progressText.textContent =
-        `${completed} of 2 problems complete`;
-
-      progressBar.style.width =
-        `${(completed / 2) * 100}%`;
-    }
-
-    function showSummaryIfComplete() {
-      if (
-        state.problemOneComplete &&
-        state.problemTwoComplete
-      ) {
-        buildSummary();
-
-        summaryPanel.classList.remove(
-          "hidden"
-        );
-
-        summaryPanel.scrollIntoView({
-          behavior: "smooth"
-        });
-      }
-    }
-
-    function buildSummary() {
-      state.autoScore =
-        calculateScore();
-
-      document
-        .getElementById("summaryStudent")
-        .textContent =
-        state.fullName;
-
-      document
-        .getElementById("summaryId")
-        .textContent =
-        state.assignmentId;
-
-      document
-        .getElementById("summaryFunction")
-        .textContent =
-        state.generated.functionText;
-
-      document
-        .getElementById("summaryInverse")
-        .textContent =
-        Number.isInteger(
-          state.selectedInverseIndex
-        )
-          ? state.generated.inverseOptions[
-              state.selectedInverseIndex
-            ]
-          : "No response";
-
-      document
-        .getElementById("summaryValueCheck")
-        .textContent =
-        valueCheckInput.value.trim() ||
-        "No response";
-
-      document
-        .getElementById(
-          "summaryExplanationOne"
-        )
-        .textContent =
-        problemOneExplanation
-          .value
-          .trim() ||
-        "No response";
-
-      document
-        .getElementById(
-          "summaryFaultyClue"
-        )
-        .textContent =
-        Number.isInteger(
-          state.selectedFaultyIndex
-        )
-          ? state.generated
-              .renderedEvidence[
-                state.selectedFaultyIndex
-              ]
-              .displayLabel
-          : "No response";
-
-      document
-        .getElementById(
-          "summaryCorrection"
-        )
-        .textContent =
-        Number.isInteger(
-          state.selectedCorrectionIndex
-        )
-          ? state.generated
-              .correctionOptions[
-                state.selectedCorrectionIndex
-              ]
-          : "No response";
-
-      document
-        .getElementById(
-          "summaryExplanationTwo"
-        )
-        .textContent =
-        problemTwoExplanation
-          .value
-          .trim() ||
-        "No response";
-
-      document
-        .getElementById("summaryScore")
-        .innerHTML = `
-          <span class="status-pill">
-            ${state.autoScore}
-            of
-            ${state.autoTotal}
-            correct
-          </span>
-        `;
-    }
-
-    function returnToAssignment() {
-      summaryPanel.classList.add(
-        "hidden"
-      );
-
-      problemOnePanel.scrollIntoView({
-        behavior: "smooth"
-      });
-    }
-
-    function startNewStudent() {
-      const confirmed =
-        window.confirm(
-          "Return to the blank name screen? The current student's saved work will remain available under that student's name."
-        );
-
-      if (!confirmed) {
-        return;
-      }
-
-      resetState();
-
-      assignmentHeader.classList.add(
-        "hidden"
-      );
-
-      problemOnePanel.classList.add(
-        "hidden"
-      );
-
-      problemTwoPanel.classList.add(
-        "hidden"
-      );
-
-      summaryPanel.classList.add(
-        "hidden"
-      );
-
-      welcomePanel.classList.remove(
-        "hidden"
-      );
-
-      firstNameInput.value = "";
-      lastNameInput.value = "";
-
-      welcomePanel.scrollIntoView({
-        behavior: "smooth"
-      });
-    }
-
-    function finishAndClearSavedWork() {
-      const confirmed =
-        window.confirm(
-          "Have you already saved the response summary as a PDF? This will permanently clear this student's saved work from this browser."
-        );
-
-      if (!confirmed) {
-        return;
-      }
-
-      if (state.storageKey) {
-        localStorage.removeItem(
-          state.storageKey
-        );
-      }
-
-      resetState();
-
-      assignmentHeader.classList.add(
-        "hidden"
-      );
-
-      problemOnePanel.classList.add(
-        "hidden"
-      );
-
-      problemTwoPanel.classList.add(
-        "hidden"
-      );
-
-      summaryPanel.classList.add(
-        "hidden"
-      );
-
-      welcomePanel.classList.remove(
-        "hidden"
-      );
-
-      firstNameInput.value = "";
-      lastNameInput.value = "";
-
-      welcomeFeedback.className =
-        "feedback correct";
-
-      welcomeFeedback.innerHTML = `
-        <strong>Saved work cleared.</strong>
-        The next student may enter a new name.
-      `;
-
-      welcomePanel.scrollIntoView({
-        behavior: "smooth"
-      });
-    }
-
-    [
-      stepOneInput,
-      stepTwoInput,
-      valueCheckInput,
-      problemOneExplanation,
-      problemTwoExplanation
-    ].forEach(element => {
-      element.addEventListener(
-        "input",
-        saveProgress
-      );
-    });
-
-    startBtn.addEventListener(
-      "click",
-      startAssignment
-    );
-
-    checkProblemOneBtn.addEventListener(
-      "click",
-      checkProblemOne
-    );
-
-    checkProblemTwoBtn.addEventListener(
-      "click",
-      checkProblemTwo
-    );
-
-    newStudentTopBtn.addEventListener(
-      "click",
-      startNewStudent
-    );
-
-    returnBtn.addEventListener(
-      "click",
-      returnToAssignment
-    );
-
-    finishClearBtn.addEventListener(
-      "click",
-      finishAndClearSavedWork
-    );
-
-    firstNameInput.addEventListener(
-      "keydown",
-      event => {
-        if (event.key === "Enter") {
-          lastNameInput.focus();
-        }
-      }
-    );
-
-    lastNameInput.addEventListener(
-      "keydown",
-      event => {
-        if (event.key === "Enter") {
-          startAssignment();
-        }
-      }
-    );
 
     /*
-      Important shared-device behavior:
+     * Regenerate from the student's seed.
+     * This guarantees the same assignment
+     * even if saved work is restored.
+     */
 
-      No saved student assignment is loaded here.
+    state.generated =
+        generateAssignment(
+            seed
+        );
 
-      The page always begins at the blank name-entry screen.
-      Saved work is checked only after a student enters the
-      matching first and last name.
-    */
-  </script>
+
+    const saved =
+        readSavedProgress();
+
+
+    clearFeedback(
+        welcomeFeedback
+    );
+
+
+    renderAssignment();
+
+
+    if (
+        saved
+    ) {
+
+        restoreSavedProgress(
+            saved
+        );
+
+    } else {
+
+        state.problemOneComplete =
+            false;
+
+
+        state.problemTwoComplete =
+            false;
+
+
+        state.selectedInverseIndex =
+            null;
+
+
+        state.selectedFaultyIndex =
+            null;
+
+
+        state.selectedCorrectionIndex =
+            null;
+
+
+        state.p1Checks =
+            0;
+
+
+        state.p2Checks =
+            0;
+
+
+        state.startedAt =
+            new Date()
+                .toISOString();
+
+
+        state.completedAt =
+            null;
+
+
+        state.completionCode =
+            "";
+
+    }
+
+
+    welcomePanel
+        .classList
+        .add(
+            "hidden"
+        );
+
+
+    assignmentHeader
+        .classList
+        .remove(
+            "hidden"
+        );
+
+
+    problemOnePanel
+        .classList
+        .remove(
+            "hidden"
+        );
+
+
+    problemTwoPanel
+        .classList
+        .remove(
+            "hidden"
+        );
+
+
+    updateProgress();
+
+    updateStatus();
+
+
+    requestAnimationFrame(
+
+        function () {
+
+            ensureBoard(
+                "boardP1"
+            );
+
+
+            ensureBoard(
+                "boardP2"
+            );
+
+        }
+
+    );
+
+
+    if (
+        state.problemOneComplete
+        &&
+        state.problemTwoComplete
+        &&
+        state.completedAt
+    ) {
+
+        buildSummary();
+
+        summaryPanel
+            .classList
+            .remove(
+                "hidden"
+            );
+
+
+        if (
+            timerInterval
+        ) {
+
+            clearInterval(
+                timerInterval
+            );
+
+        }
+
+    } else {
+
+        startTimer();
+
+    }
+
+
+    saveProgress();
+
+
+    assignmentHeader
+        .scrollIntoView({
+
+            behavior:
+                "smooth"
+
+        });
+
+}
+
+
+/* =========================================================
+   RENDER ASSIGNMENT
+========================================================= */
+
+function renderAssignment() {
+
+    welcomePanel
+        .classList
+        .add(
+            "hidden"
+        );
+
+
+    assignmentHeader
+        .classList
+        .remove(
+            "hidden"
+        );
+
+
+    problemOnePanel
+        .classList
+        .remove(
+            "hidden"
+        );
+
+
+    problemTwoPanel
+        .classList
+        .remove(
+            "hidden"
+        );
+
+
+    summaryPanel
+        .classList
+        .add(
+            "hidden"
+        );
+
+
+    studentDisplayName.textContent =
+        state.fullName;
+
+
+    assignmentId.textContent =
+
+        "Assignment ID: "
+
+        +
+
+        state.assignmentId;
+
+
+    generatedFunction.innerHTML =
+
+        "<strong>"
+
+        +
+
+        escapeHtml(
+            state.generated.functionText
+        )
+
+        +
+
+        "</strong>";
+
+
+    valueCheckPrompt.innerHTML =
+
+        "The original function maps "
+
+        +
+
+        "<strong>"
+
+        +
+
+        state.generated.inputValue
+
+        +
+
+        "</strong>"
+
+        +
+
+        " to "
+
+        +
+
+        "<strong>"
+
+        +
+
+        state.generated.outputValue
+
+        +
+
+        "</strong>."
+
+        +
+
+        " Find "
+
+        +
+
+        "<strong>f<sup>−1</sup>("
+
+        +
+
+        state.generated.outputValue
+
+        +
+
+        ")</strong>.";
+
+
+    renderInverseChoices();
+
+    renderCaseFile();
+
+    updateProgress();
+
+}
+
+
+/* =========================================================
+   CHOICE RENDERING
+========================================================= */
+
+function renderInverseChoices() {
+
+    inverseChoices.innerHTML =
+        "";
+
+
+    state.generated
+        .inverseOptions
+        .forEach(
+
+            function (
+                text,
+                index
+            ) {
+
+                const button =
+                    document.createElement(
+                        "button"
+                    );
+
+
+                button.type =
+                    "button";
+
+
+                button.className =
+                    "choice-btn";
+
+
+                button.textContent =
+                    text;
+
+
+                button.setAttribute(
+                    "aria-pressed",
+                    "false"
+                );
+
+
+                button.addEventListener(
+
+                    "click",
+
+                    function () {
+
+                        state.selectedInverseIndex =
+                            index;
+
+
+                        setSelectedButton(
+
+                            inverseChoices,
+
+                            index
+
+                        );
+
+
+                        clearFeedback(
+                            problemOneFeedback
+                        );
+
+
+                        saveProgress();
+
+                    }
+
+                );
+
+
+                inverseChoices.appendChild(
+                    button
+                );
+
+            }
+
+        );
+
+}
+
+
+function renderCaseFile() {
+
+    caseFunction.innerHTML =
+
+        "Original function: "
+
+        +
+
+        "<strong>"
+
+        +
+
+        escapeHtml(
+            state.generated.functionText
+        )
+
+        +
+
+        "</strong>";
+
+
+    evidenceGrid.innerHTML =
+        "";
+
+
+    state.generated
+        .renderedEvidence
+        .forEach(
+
+            function (
+                item
+            ) {
+
+                const card =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                card.className =
+                    "evidence-card";
+
+
+                card.innerHTML =
+
+                    "<h3>"
+
+                    +
+
+                    item.title
+
+                    +
+
+                    "</h3>"
+
+                    +
+
+                    item.html;
+
+
+                evidenceGrid.appendChild(
+                    card
+                );
+
+            }
+
+        );
+
+
+    faultyClueChoices.innerHTML =
+        "";
+
+
+    state.generated
+        .renderedEvidence
+        .forEach(
+
+            function (
+                item,
+                index
+            ) {
+
+                const button =
+                    document.createElement(
+                        "button"
+                    );
+
+
+                button.type =
+                    "button";
+
+
+                button.className =
+                    "choice-btn";
+
+
+                button.textContent =
+                    item.displayLabel;
+
+
+                button.setAttribute(
+                    "aria-pressed",
+                    "false"
+                );
+
+
+                button.addEventListener(
+
+                    "click",
+
+                    function () {
+
+                        state.selectedFaultyIndex =
+                            index;
+
+
+                        setSelectedButton(
+
+                            faultyClueChoices,
+
+                            index
+
+                        );
+
+
+                        clearFeedback(
+                            problemTwoFeedback
+                        );
+
+
+                        saveProgress();
+
+                    }
+
+                );
+
+
+                faultyClueChoices
+                    .appendChild(
+                        button
+                    );
+
+            }
+
+        );
+
+
+    correctionChoices.innerHTML =
+        "";
+
+
+    state.generated
+        .correctionOptions
+        .forEach(
+
+            function (
+                text,
+                index
+            ) {
+
+                const button =
+                    document.createElement(
+                        "button"
+                    );
+
+
+                button.type =
+                    "button";
+
+
+                button.className =
+                    "choice-btn";
+
+
+                button.textContent =
+                    text;
+
+
+                button.setAttribute(
+                    "aria-pressed",
+                    "false"
+                );
+
+
+                button.addEventListener(
+
+                    "click",
+
+                    function () {
+
+                        state.selectedCorrectionIndex =
+                            index;
+
+
+                        setSelectedButton(
+
+                            correctionChoices,
+
+                            index
+
+                        );
+
+
+                        clearFeedback(
+                            problemTwoFeedback
+                        );
+
+
+                        saveProgress();
+
+                    }
+
+                );
+
+
+                correctionChoices
+                    .appendChild(
+                        button
+                    );
+
+            }
+
+        );
+
+}
+
+
+function setSelectedButton(
+    container,
+    selectedIndex
+) {
+
+    const buttons =
+        container.querySelectorAll(
+            ".choice-btn"
+        );
+
+
+    buttons.forEach(
+
+        function (
+            button,
+            index
+        ) {
+
+            const selected =
+                index ===
+                selectedIndex;
+
+
+            button.classList.toggle(
+
+                "selected",
+
+                selected
+
+            );
+
+
+            button.setAttribute(
+
+                "aria-pressed",
+
+                String(
+                    selected
+                )
+
+            );
+
+        }
+
+    );
+
+}
+
+
+function restoreSelections() {
+
+    if (
+        Number.isInteger(
+            state.selectedInverseIndex
+        )
+    ) {
+
+        setSelectedButton(
+
+            inverseChoices,
+
+            state.selectedInverseIndex
+
+        );
+
+    }
+
+
+    if (
+        Number.isInteger(
+            state.selectedFaultyIndex
+        )
+    ) {
+
+        setSelectedButton(
+
+            faultyClueChoices,
+
+            state.selectedFaultyIndex
+
+        );
+
+    }
+
+
+    if (
+        Number.isInteger(
+            state.selectedCorrectionIndex
+        )
+    ) {
+
+        setSelectedButton(
+
+            correctionChoices,
+
+            state.selectedCorrectionIndex
+
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   PROBLEM 1 CHECK
+========================================================= */
+
+function checkProblemOne() {
+
+    state.p1Checks +=
+        1;
+
+
+    saveBoardImage(
+        "boardP1"
+    );
+
+
+    const expectedStepOne =
+        normalizeText(
+
+            "y="
+
+            +
+
+            formatLinear(
+
+                state.generated.a,
+
+                state.generated.b
+
+            )
+
+        );
+
+
+    const expectedStepTwo =
+        normalizeText(
+
+            "x="
+
+            +
+
+            formatLinear(
+
+                state.generated.a,
+
+                state.generated.b,
+
+                "y"
+
+            )
+
+        );
+
+
+    const stepOneCorrect =
+
+        normalizeText(
+            stepOneInput.value
+        )
+
+        ===
+
+        expectedStepOne;
+
+
+    const stepTwoCorrect =
+
+        normalizeText(
+            stepTwoInput.value
+        )
+
+        ===
+
+        expectedStepTwo;
+
+
+    const inverseCorrect =
+
+        state.selectedInverseIndex
+
+        ===
+
+        state.generated.inverseCorrectIndex;
+
+
+    const valueCorrect =
+
+        Number(
+            valueCheckInput
+                .value
+                .trim()
+        )
+
+        ===
+
+        state.generated.inputValue;
+
+
+    const explanationComplete =
+
+        problemOneExplanation
+            .value
+            .trim()
+            .length
+
+        >=
+
+        20;
+
+
+    if (
+
+        !stepOneInput
+            .value
+            .trim()
+
+        ||
+
+        !stepTwoInput
+            .value
+            .trim()
+
+        ||
+
+        !valueCheckInput
+            .value
+            .trim()
+
+        ||
+
+        state.selectedInverseIndex ===
+            null
+
+        ||
+
+        !problemOneExplanation
+            .value
+            .trim()
+
+    ) {
+
+        state.problemOneComplete =
+            false;
+
+
+        problemOneFeedback.className =
+            "feedback incorrect";
+
+
+        problemOneFeedback.innerHTML =
+            "<strong>Complete every part of Problem 1 before checking.</strong>";
+
+
+        updateProgress();
+
+        updateStatus();
+
+        saveProgress();
+
+
+        return;
+
+    }
+
+
+    if (
+
+        stepOneCorrect
+
+        &&
+
+        stepTwoCorrect
+
+        &&
+
+        inverseCorrect
+
+        &&
+
+        valueCorrect
+
+        &&
+
+        explanationComplete
+
+    ) {
+
+        state.problemOneComplete =
+            true;
+
+
+        problemOneFeedback.className =
+            "feedback correct";
+
+
+        problemOneFeedback.innerHTML =
+
+            "<strong>Problem 1 complete.</strong> "
+
+            +
+
+            "Your algebraic steps, inverse equation, "
+
+            +
+
+            "and inverse value are correct. "
+
+            +
+
+            "Your explanation will be reviewed by your teacher.";
+
+    } else {
+
+        state.problemOneComplete =
+            false;
+
+
+        const reminders =
+            [];
+
+
+        if (
+            !stepOneCorrect
+        ) {
+
+            reminders.push(
+                "Rewrite the original equation exactly using y."
+            );
+
+        }
+
+
+        if (
+            !stepTwoCorrect
+        ) {
+
+            reminders.push(
+                "Switch x and y without changing the operations."
+            );
+
+        }
+
+
+        if (
+            !inverseCorrect
+        ) {
+
+            reminders.push(
+                "Solve the switched equation for y."
+            );
+
+        }
+
+
+        if (
+            !valueCorrect
+        ) {
+
+            reminders.push(
+                "Reverse the known input-output pair."
+            );
+
+        }
+
+
+        if (
+            !explanationComplete
+        ) {
+
+            reminders.push(
+                "Write at least one complete sentence."
+            );
+
+        }
+
+
+        problemOneFeedback.className =
+            "feedback incorrect";
+
+
+        problemOneFeedback.innerHTML =
+
+            "<strong>Review Problem 1.</strong>"
+
+            +
+
+            "<ul>"
+
+            +
+
+            reminders
+                .map(
+
+                    function (
+                        item
+                    ) {
+
+                        return (
+
+                            "<li>"
+
+                            +
+
+                            escapeHtml(
+                                item
+                            )
+
+                            +
+
+                            "</li>"
+
+                        );
+
+                    }
+
+                )
+                .join(
+                    ""
+                )
+
+            +
+
+            "</ul>";
+
+    }
+
+
+    updateProgress();
+
+    updateStatus();
+
+    saveProgress();
+
+    showSummaryIfComplete();
+
+}
+
+
+/* =========================================================
+   PROBLEM 2 CHECK
+========================================================= */
+
+function checkProblemTwo() {
+
+    state.p2Checks +=
+        1;
+
+
+    saveBoardImage(
+        "boardP2"
+    );
+
+
+    const faultyCorrect =
+
+        state.selectedFaultyIndex
+
+        ===
+
+        state.generated.faultyIndex;
+
+
+    const correctionCorrect =
+
+        state.selectedCorrectionIndex
+
+        ===
+
+        state.generated.correctionCorrectIndex;
+
+
+    const explanationComplete =
+
+        problemTwoExplanation
+            .value
+            .trim()
+            .length
+
+        >=
+
+        25;
+
+
+    if (
+
+        state.selectedFaultyIndex ===
+            null
+
+        ||
+
+        state.selectedCorrectionIndex ===
+            null
+
+        ||
+
+        !problemTwoExplanation
+            .value
+            .trim()
+
+    ) {
+
+        state.problemTwoComplete =
+            false;
+
+
+        problemTwoFeedback.className =
+            "feedback incorrect";
+
+
+        problemTwoFeedback.innerHTML =
+            "<strong>Complete every part of Problem 2 before checking.</strong>";
+
+
+        updateProgress();
+
+        updateStatus();
+
+        saveProgress();
+
+
+        return;
+
+    }
+
+
+    if (
+
+        faultyCorrect
+
+        &&
+
+        correctionCorrect
+
+        &&
+
+        explanationComplete
+
+    ) {
+
+        state.problemTwoComplete =
+            true;
+
+
+        problemTwoFeedback.className =
+            "feedback correct";
+
+
+        problemTwoFeedback.innerHTML =
+
+            "<strong>Problem 2 complete.</strong> "
+
+            +
+
+            "You identified and corrected the faulty representation. "
+
+            +
+
+            "Your explanation will be reviewed by your teacher.";
+
+    } else {
+
+        state.problemTwoComplete =
+            false;
+
+
+        const reminders =
+            [];
+
+
+        if (
+            !faultyCorrect
+        ) {
+
+            reminders.push(
+                "Compare every clue with the rule that inverse inputs and outputs switch."
+            );
+
+        }
+
+
+        if (
+            !correctionCorrect
+        ) {
+
+            reminders.push(
+                "Choose the correction that makes the clue match the inverse relationship."
+            );
+
+        }
+
+
+        if (
+            !explanationComplete
+        ) {
+
+            reminders.push(
+                "Write at least one or two complete sentences."
+            );
+
+        }
+
+
+        problemTwoFeedback.className =
+            "feedback incorrect";
+
+
+        problemTwoFeedback.innerHTML =
+
+            "<strong>Review the Final Case File.</strong>"
+
+            +
+
+            "<ul>"
+
+            +
+
+            reminders
+                .map(
+
+                    function (
+                        item
+                    ) {
+
+                        return (
+
+                            "<li>"
+
+                            +
+
+                            escapeHtml(
+                                item
+                            )
+
+                            +
+
+                            "</li>"
+
+                        );
+
+                    }
+
+                )
+                .join(
+                    ""
+                )
+
+            +
+
+            "</ul>";
+
+    }
+
+
+    updateProgress();
+
+    updateStatus();
+
+    saveProgress();
+
+    showSummaryIfComplete();
+
+}
+
+
+/* =========================================================
+   SCORE / PROGRESS
+========================================================= */
+
+function calculateScore() {
+
+    let score =
+        0;
+
+
+    const expectedStepOne =
+        normalizeText(
+
+            "y="
+
+            +
+
+            formatLinear(
+
+                state.generated.a,
+
+                state.generated.b
+
+            )
+
+        );
+
+
+    const expectedStepTwo =
+        normalizeText(
+
+            "x="
+
+            +
+
+            formatLinear(
+
+                state.generated.a,
+
+                state.generated.b,
+
+                "y"
+
+            )
+
+        );
+
+
+    if (
+
+        normalizeText(
+            stepOneInput.value
+        )
+
+        ===
+
+        expectedStepOne
+
+    ) {
+
+        score +=
+            1;
+
+    }
+
+
+    if (
+
+        normalizeText(
+            stepTwoInput.value
+        )
+
+        ===
+
+        expectedStepTwo
+
+    ) {
+
+        score +=
+            1;
+
+    }
+
+
+    if (
+
+        state.selectedInverseIndex
+
+        ===
+
+        state.generated.inverseCorrectIndex
+
+    ) {
+
+        score +=
+            1;
+
+    }
+
+
+    if (
+
+        Number(
+            valueCheckInput
+                .value
+                .trim()
+        )
+
+        ===
+
+        state.generated.inputValue
+
+    ) {
+
+        score +=
+            1;
+
+    }
+
+
+    if (
+
+        state.selectedFaultyIndex
+
+        ===
+
+        state.generated.faultyIndex
+
+    ) {
+
+        score +=
+            1;
+
+    }
+
+
+    if (
+
+        state.selectedCorrectionIndex
+
+        ===
+
+        state.generated.correctionCorrectIndex
+
+    ) {
+
+        score +=
+            1;
+
+    }
+
+
+    return score;
+
+}
+
+
+function updateProgress() {
+
+    const completed =
+
+        Number(
+            state.problemOneComplete
+        )
+
+        +
+
+        Number(
+            state.problemTwoComplete
+        );
+
+
+    progressText.textContent =
+
+        completed
+
+        +
+
+        " of 2 problems complete";
+
+
+    progressBar.style.width =
+
+        (
+            completed /
+            2 *
+            100
+        )
+
+        +
+
+        "%";
+
+}
+
+
+function updateStatus() {
+
+    const completed =
+
+        Number(
+            state.problemOneComplete
+        )
+
+        +
+
+        Number(
+            state.problemTwoComplete
+        );
+
+
+    const totalChecks =
+        state.p1Checks
+        +
+        state.p2Checks;
+
+
+    document.getElementById(
+        "statusStudent"
+    ).textContent =
+        state.fullName
+        ||
+        "—";
+
+
+    document.getElementById(
+        "statusMastered"
+    ).textContent =
+
+        completed
+
+        +
+
+        " / 2";
+
+
+    document.getElementById(
+        "statusChecks"
+    ).textContent =
+        totalChecks;
+
+
+    document.getElementById(
+        "p1CheckCount"
+    ).textContent =
+        state.p1Checks;
+
+
+    document.getElementById(
+        "p2CheckCount"
+    ).textContent =
+        state.p2Checks;
+
+
+    updateTimer();
+
+}
+
+
+/* =========================================================
+   TIMER
+========================================================= */
+
+function startTimer() {
+
+    if (
+        timerInterval
+    ) {
+
+        clearInterval(
+            timerInterval
+        );
+
+    }
+
+
+    updateTimer();
+
+
+    timerInterval =
+        setInterval(
+
+            updateTimer,
+
+            1000
+
+        );
+
+}
+
+
+function updateTimer() {
+
+    if (
+        !state.startedAt
+    ) {
+
+        document.getElementById(
+            "statusTime"
+        ).textContent =
+            "0:00";
+
+
+        return;
+
+    }
+
+
+    const start =
+        new Date(
+            state.startedAt
+        );
+
+
+    const end =
+
+        state.completedAt
+
+            ? new Date(
+                state.completedAt
+            )
+
+            : new Date();
+
+
+    const elapsed =
+        Math.max(
+
+            0,
+
+            end.getTime()
+            -
+            start.getTime()
+
+        );
+
+
+    document.getElementById(
+        "statusTime"
+    ).textContent =
+        formatDurationShort(
+            elapsed
+        );
+
+}
+
+
+function formatDurationShort(
+    milliseconds
+) {
+
+    const totalSeconds =
+        Math.floor(
+            milliseconds /
+            1000
+        );
+
+
+    const hours =
+        Math.floor(
+            totalSeconds /
+            3600
+        );
+
+
+    const minutes =
+        Math.floor(
+
+            (
+                totalSeconds %
+                3600
+            )
+
+            /
+
+            60
+
+        );
+
+
+    const seconds =
+        totalSeconds %
+        60;
+
+
+    if (
+        hours >
+        0
+    ) {
+
+        return (
+
+            hours
+
+            +
+
+            ":"
+
+            +
+
+            String(
+                minutes
+            ).padStart(
+                2,
+                "0"
+            )
+
+            +
+
+            ":"
+
+            +
+
+            String(
+                seconds
+            ).padStart(
+                2,
+                "0"
+            )
+
+        );
+
+    }
+
+
+    return (
+
+        minutes
+
+        +
+
+        ":"
+
+        +
+
+        String(
+            seconds
+        ).padStart(
+            2,
+            "0"
+        )
+
+    );
+
+}
+
+
+function formatDurationLong(
+    milliseconds
+) {
+
+    const totalSeconds =
+        Math.floor(
+            milliseconds /
+            1000
+        );
+
+
+    const hours =
+        Math.floor(
+            totalSeconds /
+            3600
+        );
+
+
+    const minutes =
+        Math.floor(
+
+            (
+                totalSeconds %
+                3600
+            )
+
+            /
+
+            60
+
+        );
+
+
+    const seconds =
+        totalSeconds %
+        60;
+
+
+    const parts =
+        [];
+
+
+    if (
+        hours >
+        0
+    ) {
+
+        parts.push(
+
+            hours
+
+            +
+
+            " hour"
+
+            +
+
+            (
+                hours ===
+                1
+
+                    ? ""
+
+                    : "s"
+            )
+
+        );
+
+    }
+
+
+    if (
+        minutes >
+        0
+        ||
+        hours >
+        0
+    ) {
+
+        parts.push(
+
+            minutes
+
+            +
+
+            " minute"
+
+            +
+
+            (
+                minutes ===
+                1
+
+                    ? ""
+
+                    : "s"
+            )
+
+        );
+
+    }
+
+
+    parts.push(
+
+        seconds
+
+        +
+
+        " second"
+
+        +
+
+        (
+            seconds ===
+            1
+
+                ? ""
+
+                : "s"
+        )
+
+    );
+
+
+    return parts.join(
+        ", "
+    );
+
+}
+
+
+/* =========================================================
+   WHITEBOARDS
+========================================================= */
+
+const boards =
+    {};
+
+
+function ensureBoard(
+    canvasId
+) {
+
+    if (
+        boards[
+            canvasId
+        ]
+    ) {
+
+        resizeBoard(
+            canvasId
+        );
+
+
+        return;
+
+    }
+
+
+    setupBoard(
+        canvasId
+    );
+
+}
+
+
+function setupBoard(
+    canvasId
+) {
+
+    const canvas =
+        document.getElementById(
+            canvasId
+        );
+
+
+    if (
+        !canvas
+    ) {
+
+        return;
+
+    }
+
+
+    boards[
+        canvasId
+    ] = {
+
+        canvas:
+            canvas,
+
+        ctx:
+            canvas.getContext(
+                "2d"
+            ),
+
+        drawing:
+            false,
+
+        dirty:
+            false,
+
+        mode:
+            "draw",
+
+        size:
+            3,
+
+        lastX:
+            0,
+
+        lastY:
+            0
+
+    };
+
+
+    resizeBoard(
+        canvasId
+    );
+
+
+    canvas.addEventListener(
+
+        "pointerdown",
+
+        function (
+            event
+        ) {
+
+            beginStroke(
+                canvasId,
+                event
+            );
+
+        }
+
+    );
+
+
+    canvas.addEventListener(
+
+        "pointermove",
+
+        function (
+            event
+        ) {
+
+            drawStroke(
+                canvasId,
+                event
+            );
+
+        }
+
+    );
+
+
+    canvas.addEventListener(
+
+        "pointerup",
+
+        function (
+            event
+        ) {
+
+            endStroke(
+                canvasId,
+                event
+            );
+
+        }
+
+    );
+
+
+    canvas.addEventListener(
+
+        "pointercancel",
+
+        function (
+            event
+        ) {
+
+            endStroke(
+                canvasId,
+                event
+            );
+
+        }
+
+    );
+
+
+    canvas.addEventListener(
+
+        "lostpointercapture",
+
+        function () {
+
+            if (
+                boards[
+                    canvasId
+                ]
+            ) {
+
+                boards[
+                    canvasId
+                ].drawing =
+                    false;
+
+            }
+
+        }
+
+    );
+
+}
+
+
+function resizeBoard(
+    canvasId
+) {
+
+    const board =
+        boards[
+            canvasId
+        ];
+
+
+    if (
+        !board
+    ) {
+
+        return;
+
+    }
+
+
+    const canvas =
+        board.canvas;
+
+
+    const rect =
+        canvas
+            .getBoundingClientRect();
+
+
+    if (
+        rect.width <
+        20
+    ) {
+
+        requestAnimationFrame(
+
+            function () {
+
+                resizeBoard(
+                    canvasId
+                );
+
+            }
+
+        );
+
+
+        return;
+
+    }
+
+
+    let savedImage =
+        "";
+
+
+    if (
+        board.dirty
+        &&
+        canvas.width >
+        1
+        &&
+        canvas.height >
+        1
+    ) {
+
+        savedImage =
+            canvas.toDataURL(
+                "image/png"
+            );
+
+    } else if (
+        state.boardImages[
+            canvasId
+        ]
+    ) {
+
+        savedImage =
+            state.boardImages[
+                canvasId
+            ];
+
+    }
+
+
+    const dpr =
+        window.devicePixelRatio
+        ||
+        1;
+
+
+    const cssWidth =
+        Math.floor(
+            rect.width
+        );
+
+
+    const cssHeight =
+
+        window.innerWidth <=
+        760
+
+            ? 280
+
+            : 320;
+
+
+    canvas.width =
+        Math.floor(
+            cssWidth *
+            dpr
+        );
+
+
+    canvas.height =
+        Math.floor(
+            cssHeight *
+            dpr
+        );
+
+
+    canvas.style.width =
+        cssWidth +
+        "px";
+
+
+    canvas.style.height =
+        cssHeight +
+        "px";
+
+
+    const ctx =
+        canvas.getContext(
+            "2d"
+        );
+
+
+    ctx.setTransform(
+
+        dpr,
+
+        0,
+
+        0,
+
+        dpr,
+
+        0,
+
+        0
+
+    );
+
+
+    ctx.lineCap =
+        "round";
+
+
+    ctx.lineJoin =
+        "round";
+
+
+    ctx.fillStyle =
+        "#ffffff";
+
+
+    ctx.fillRect(
+
+        0,
+
+        0,
+
+        cssWidth,
+
+        cssHeight
+
+    );
+
+
+    board.ctx =
+        ctx;
+
+
+    if (
+        savedImage
+    ) {
+
+        const image =
+            new Image();
+
+
+        image.onload =
+            function () {
+
+                ctx.drawImage(
+
+                    image,
+
+                    0,
+
+                    0,
+
+                    cssWidth,
+
+                    cssHeight
+
+                );
+
+
+                board.dirty =
+                    true;
+
+            };
+
+
+        image.src =
+            savedImage;
+
+    }
+
+}
+
+
+function getCanvasPoint(
+    canvas,
+    event
+) {
+
+    const rect =
+        canvas
+            .getBoundingClientRect();
+
+
+    return {
+
+        x:
+            event.clientX -
+            rect.left,
+
+        y:
+            event.clientY -
+            rect.top
+
+    };
+
+}
+
+
+function beginStroke(
+    canvasId,
+    event
+) {
+
+    const board =
+        boards[
+            canvasId
+        ];
+
+
+    if (
+        !board
+    ) {
+
+        return;
+
+    }
+
+
+    if (
+
+        event.pointerType ===
+            "mouse"
+
+        &&
+
+        event.button !==
+            0
+
+    ) {
+
+        return;
+
+    }
+
+
+    event.preventDefault();
+
+
+    const point =
+        getCanvasPoint(
+
+            board.canvas,
+
+            event
+
+        );
+
+
+    board.drawing =
+        true;
+
+
+    board.dirty =
+        true;
+
+
+    board.lastX =
+        point.x;
+
+
+    board.lastY =
+        point.y;
+
+
+    try {
+
+        board.canvas
+            .setPointerCapture(
+                event.pointerId
+            );
+
+    } catch (
+        error
+    ) {
+
+        /* optional */
+
+    }
+
+
+    board.ctx
+        .beginPath();
+
+
+    board.ctx
+        .arc(
+
+            point.x,
+
+            point.y,
+
+            board.mode ===
+            "erase"
+
+                ? board.size *
+                    2
+
+                : Math.max(
+                    1,
+                    board.size /
+                    2
+                ),
+
+            0,
+
+            Math.PI *
+            2
+
+        );
+
+
+    board.ctx.fillStyle =
+
+        board.mode ===
+        "erase"
+
+            ? "#ffffff"
+
+            : "#1f2933";
+
+
+    board.ctx.fill();
+
+}
+
+
+function drawStroke(
+    canvasId,
+    event
+) {
+
+    const board =
+        boards[
+            canvasId
+        ];
+
+
+    if (
+        !board
+        ||
+        !board.drawing
+    ) {
+
+        return;
+
+    }
+
+
+    event.preventDefault();
+
+
+    const point =
+        getCanvasPoint(
+
+            board.canvas,
+
+            event
+
+        );
+
+
+    board.ctx
+        .beginPath();
+
+
+    board.ctx
+        .moveTo(
+
+            board.lastX,
+
+            board.lastY
+
+        );
+
+
+    board.ctx
+        .lineTo(
+
+            point.x,
+
+            point.y
+
+        );
+
+
+    if (
+        board.mode ===
+        "erase"
+    ) {
+
+        board.ctx.strokeStyle =
+            "#ffffff";
+
+
+        board.ctx.lineWidth =
+            board.size *
+            4;
+
+    } else {
+
+        board.ctx.strokeStyle =
+            "#1f2933";
+
+
+        board.ctx.lineWidth =
+            board.size;
+
+    }
+
+
+    board.ctx.stroke();
+
+
+    board.lastX =
+        point.x;
+
+
+    board.lastY =
+        point.y;
+
+}
+
+
+function endStroke(
+    canvasId,
+    event
+) {
+
+    const board =
+        boards[
+            canvasId
+        ];
+
+
+    if (
+        !board
+        ||
+        !board.drawing
+    ) {
+
+        return;
+
+    }
+
+
+    board.drawing =
+        false;
+
+
+    if (
+
+        event
+
+        &&
+
+        board.canvas
+            .hasPointerCapture
+
+        &&
+
+        board.canvas
+            .hasPointerCapture(
+                event.pointerId
+            )
+
+    ) {
+
+        try {
+
+            board.canvas
+                .releasePointerCapture(
+                    event.pointerId
+                );
+
+        } catch (
+            error
+        ) {
+
+            /* safe */
+
+        }
+
+    }
+
+
+    saveBoardImage(
+        canvasId
+    );
+
+
+    saveProgress();
+
+}
+
+
+function setBoardMode(
+    canvasId,
+    mode
+) {
+
+    const board =
+        boards[
+            canvasId
+        ];
+
+
+    if (
+        !board
+    ) {
+
+        return;
+
+    }
+
+
+    board.mode =
+        mode;
+
+
+    board.canvas
+        .style
+        .cursor =
+
+            mode ===
+            "erase"
+
+                ? "cell"
+
+                : "crosshair";
+
+}
+
+
+function setBoardSize(
+    canvasId,
+    value
+) {
+
+    const board =
+        boards[
+            canvasId
+        ];
+
+
+    if (
+        !board
+    ) {
+
+        return;
+
+    }
+
+
+    board.size =
+        Number(
+            value
+        );
+
+}
+
+
+function clearBoard(
+    canvasId
+) {
+
+    const board =
+        boards[
+            canvasId
+        ];
+
+
+    if (
+        !board
+    ) {
+
+        return;
+
+    }
+
+
+    const rect =
+        board.canvas
+            .getBoundingClientRect();
+
+
+    board.ctx.clearRect(
+
+        0,
+
+        0,
+
+        rect.width,
+
+        rect.height
+
+    );
+
+
+    board.ctx.fillStyle =
+        "#ffffff";
+
+
+    board.ctx.fillRect(
+
+        0,
+
+        0,
+
+        rect.width,
+
+        rect.height
+
+    );
+
+
+    board.dirty =
+        false;
+
+
+    state.boardImages[
+        canvasId
+    ] =
+        "";
+
+
+    saveProgress();
+
+}
+
+
+function saveBoardImage(
+    canvasId
+) {
+
+    const board =
+        boards[
+            canvasId
+        ];
+
+
+    if (
+        !board
+    ) {
+
+        return;
+
+    }
+
+
+    if (
+        board.dirty
+    ) {
+
+        state.boardImages[
+            canvasId
+        ] =
+            board.canvas
+                .toDataURL(
+                    "image/png"
+                );
+
+    }
+
+}
+
+
+/* =========================================================
+   SAVE / RESTORE
+========================================================= */
+
+function saveProgress() {
+
+    if (
+        !state.storageKey
+        ||
+        !state.generated
+    ) {
+
+        return;
+
+    }
+
+
+    const data = {
+
+        firstName:
+            state.firstName,
+
+        lastName:
+            state.lastName,
+
+        fullName:
+            state.fullName,
+
+        seed:
+            state.seed,
+
+        assignmentId:
+            state.assignmentId,
+
+        problemOneComplete:
+            state.problemOneComplete,
+
+        problemTwoComplete:
+            state.problemTwoComplete,
+
+        selectedInverseIndex:
+            state.selectedInverseIndex,
+
+        selectedFaultyIndex:
+            state.selectedFaultyIndex,
+
+        selectedCorrectionIndex:
+            state.selectedCorrectionIndex,
+
+        p1Checks:
+            state.p1Checks,
+
+        p2Checks:
+            state.p2Checks,
+
+        startedAt:
+            state.startedAt,
+
+        completedAt:
+            state.completedAt,
+
+        completionCode:
+            state.completionCode,
+
+        boardImages:
+            state.boardImages,
+
+        stepOneInput:
+            stepOneInput.value,
+
+        stepTwoInput:
+            stepTwoInput.value,
+
+        valueCheckInput:
+            valueCheckInput.value,
+
+        problemOneExplanation:
+            problemOneExplanation.value,
+
+        problemTwoExplanation:
+            problemTwoExplanation.value
+
+    };
+
+
+    try {
+
+        localStorage.setItem(
+
+            state.storageKey,
+
+            JSON.stringify(
+                data
+            )
+
+        );
+
+    } catch (
+        error
+    ) {
+
+        /*
+         * Continue working even if browser storage
+         * is unavailable or reaches its quota.
+         */
+
+    }
+
+
+    savedIndicator
+        .classList
+        .add(
+            "show"
+        );
+
+
+    clearTimeout(
+        saveProgress.timeoutId
+    );
+
+
+    saveProgress.timeoutId =
+        setTimeout(
+
+            function () {
+
+                savedIndicator
+                    .classList
+                    .remove(
+                        "show"
+                    );
+
+            },
+
+            900
+
+        );
+
+}
+
+
+function readSavedProgress() {
+
+    if (
+        !state.storageKey
+    ) {
+
+        return null;
+
+    }
+
+
+    const raw =
+        localStorage.getItem(
+            state.storageKey
+        );
+
+
+    if (
+        !raw
+    ) {
+
+        return null;
+
+    }
+
+
+    try {
+
+        return JSON.parse(
+            raw
+        );
+
+    } catch (
+        error
+    ) {
+
+        localStorage.removeItem(
+            state.storageKey
+        );
+
+
+        return null;
+
+    }
+
+}
+
+
+function restoreSavedProgress(
+    saved
+) {
+
+    state.firstName =
+        saved.firstName
+        ||
+        state.firstName;
+
+
+    state.lastName =
+        saved.lastName
+        ||
+        state.lastName;
+
+
+    state.fullName =
+        saved.fullName
+        ||
+        state.fullName;
+
+
+    state.seed =
+        saved.seed
+        ||
+        state.seed;
+
+
+    state.assignmentId =
+        saved.assignmentId
+        ||
+        state.assignmentId;
+
+
+    /*
+     * The assignment itself is regenerated
+     * from the student's seed rather than
+     * relying on saved generated objects.
+     */
+
+    state.generated =
+        generateAssignment(
+            state.seed
+        );
+
+
+    state.problemOneComplete =
+        Boolean(
+            saved.problemOneComplete
+        );
+
+
+    state.problemTwoComplete =
+        Boolean(
+            saved.problemTwoComplete
+        );
+
+
+    state.selectedInverseIndex =
+
+        Number.isInteger(
+            saved.selectedInverseIndex
+        )
+
+            ? saved.selectedInverseIndex
+
+            : null;
+
+
+    state.selectedFaultyIndex =
+
+        Number.isInteger(
+            saved.selectedFaultyIndex
+        )
+
+            ? saved.selectedFaultyIndex
+
+            : null;
+
+
+    state.selectedCorrectionIndex =
+
+        Number.isInteger(
+            saved.selectedCorrectionIndex
+        )
+
+            ? saved.selectedCorrectionIndex
+
+            : null;
+
+
+    state.p1Checks =
+        saved.p1Checks
+        ||
+        0;
+
+
+    state.p2Checks =
+        saved.p2Checks
+        ||
+        0;
+
+
+    state.startedAt =
+        saved.startedAt
+        ||
+        new Date()
+            .toISOString();
+
+
+    state.completedAt =
+        saved.completedAt
+        ||
+        null;
+
+
+    state.completionCode =
+        saved.completionCode
+        ||
+        "";
+
+
+    state.boardImages = {
+
+        ...state.boardImages,
+
+        ...(
+            saved.boardImages
+            ||
+            {}
+        )
+
+    };
+
+
+    /*
+     * Re-render after regenerating
+     * to guarantee correct seeded content.
+     */
+
+    renderAssignment();
+
+
+    stepOneInput.value =
+        saved.stepOneInput
+        ||
+        "";
+
+
+    stepTwoInput.value =
+        saved.stepTwoInput
+        ||
+        "";
+
+
+    valueCheckInput.value =
+        saved.valueCheckInput
+        ||
+        "";
+
+
+    problemOneExplanation.value =
+        saved.problemOneExplanation
+        ||
+        "";
+
+
+    problemTwoExplanation.value =
+        saved.problemTwoExplanation
+        ||
+        "";
+
+
+    restoreSelections();
+
+    updateProgress();
+
+    updateStatus();
+
+}
+
+
+/* =========================================================
+   SUMMARY
+========================================================= */
+
+function showSummaryIfComplete() {
+
+    if (
+
+        state.problemOneComplete
+
+        &&
+
+        state.problemTwoComplete
+
+    ) {
+
+        if (
+            !state.completedAt
+        ) {
+
+            state.completedAt =
+                new Date()
+                    .toISOString();
+
+        }
+
+
+        if (
+            !state.completionCode
+        ) {
+
+            state.completionCode =
+                makeCompletionCode();
+
+        }
+
+
+        saveBoardImage(
+            "boardP1"
+        );
+
+
+        saveBoardImage(
+            "boardP2"
+        );
+
+
+        if (
+            timerInterval
+        ) {
+
+            clearInterval(
+                timerInterval
+            );
+
+
+            timerInterval =
+                null;
+
+        }
+
+
+        buildSummary();
+
+        saveProgress();
+
+
+        summaryPanel
+            .classList
+            .remove(
+                "hidden"
+            );
+
+
+        summaryPanel
+            .scrollIntoView({
+
+                behavior:
+                    "smooth"
+
+            });
+
+    }
+
+}
+
+
+function buildSummary() {
+
+    state.autoScore =
+        calculateScore();
+
+
+    const start =
+        new Date(
+            state.startedAt
+        );
+
+
+    const end =
+        new Date(
+            state.completedAt
+        );
+
+
+    const elapsed =
+        end.getTime()
+        -
+        start.getTime();
+
+
+    const totalChecks =
+        state.p1Checks
+        +
+        state.p2Checks;
+
+
+    /* COMPLETION INFORMATION */
+
+
+    setText(
+        "summaryStudent",
+        state.fullName
+    );
+
+
+    setText(
+        "summaryId",
+        state.assignmentId
+    );
+
+
+    setText(
+        "summaryStarted",
+        formatDateTime(
+            start
+        )
+    );
+
+
+    setText(
+        "summaryCompleted",
+        formatDateTime(
+            end
+        )
+    );
+
+
+    setText(
+        "summaryElapsed",
+        formatDurationLong(
+            elapsed
+        )
+    );
+
+
+    setText(
+        "summaryP1Checks",
+        state.p1Checks
+    );
+
+
+    setText(
+        "summaryP2Checks",
+        state.p2Checks
+    );
+
+
+    setText(
+        "summaryTotalChecks",
+        totalChecks
+    );
+
+
+    document.getElementById(
+        "summaryScore"
+    ).innerHTML =
+
+        '<span class="status-pill">'
+
+        +
+
+        state.autoScore
+
+        +
+
+        " of "
+
+        +
+
+        state.autoTotal
+
+        +
+
+        " correct"
+
+        +
+
+        "</span>";
+
+
+    setText(
+        "summaryCode",
+        state.completionCode
+    );
+
+
+    /* PROBLEM 1 */
+
+
+    setText(
+        "reportP1Checks",
+        state.p1Checks
+    );
+
+
+    setText(
+        "reportGeneratedFunction",
+        state.generated.functionText
+    );
+
+
+    setText(
+        "reportStepOne",
+        stepOneInput
+            .value
+            .trim()
+    );
+
+
+    setText(
+        "reportStepTwo",
+        stepTwoInput
+            .value
+            .trim()
+    );
+
+
+    setText(
+
+        "reportInverseChoice",
+
+        Number.isInteger(
+            state.selectedInverseIndex
+        )
+
+            ? state.generated
+                .inverseOptions[
+                    state.selectedInverseIndex
+                ]
+
+            : "No response"
+
+    );
+
+
+    setText(
+
+        "reportValuePrompt",
+
+        "The original function maps "
+
+        +
+
+        state.generated.inputValue
+
+        +
+
+        " to "
+
+        +
+
+        state.generated.outputValue
+
+        +
+
+        ". Find f⁻¹("
+
+        +
+
+        state.generated.outputValue
+
+        +
+
+        ")."
+
+    );
+
+
+    setText(
+        "reportValueResponse",
+        valueCheckInput
+            .value
+            .trim()
+        ||
+        "No response"
+    );
+
+
+    setText(
+        "reportExplanationOne",
+        problemOneExplanation
+            .value
+            .trim()
+        ||
+        "No response"
+    );
+
+
+    populateBoardReport(
+
+        "boardP1",
+
+        "reportBoardP1",
+
+        "Student whiteboard work for Problem 1"
+
+    );
+
+
+    /* PROBLEM 2 */
+
+
+    setText(
+        "reportP2Checks",
+        state.p2Checks
+    );
+
+
+    setText(
+        "reportCaseFunction",
+        state.generated.functionText
+    );
+
+
+    populateEvidenceReport();
+
+
+    setText(
+
+        "reportFaultyClue",
+
+        Number.isInteger(
+            state.selectedFaultyIndex
+        )
+
+            ? state.generated
+                .renderedEvidence[
+                    state.selectedFaultyIndex
+                ]
+                .displayLabel
+
+            : "No response"
+
+    );
+
+
+    setText(
+
+        "reportCorrection",
+
+        Number.isInteger(
+            state.selectedCorrectionIndex
+        )
+
+            ? state.generated
+                .correctionOptions[
+                    state.selectedCorrectionIndex
+                ]
+
+            : "No response"
+
+    );
+
+
+    setText(
+        "reportExplanationTwo",
+        problemTwoExplanation
+            .value
+            .trim()
+        ||
+        "No response"
+    );
+
+
+    populateBoardReport(
+
+        "boardP2",
+
+        "reportBoardP2",
+
+        "Student whiteboard work for Problem 2"
+
+    );
+
+
+    /* CERTIFICATE */
+
+
+    setText(
+        "certStudent",
+        state.fullName
+    );
+
+
+    setText(
+        "certId",
+        state.assignmentId
+    );
+
+
+    setText(
+        "certDate",
+        end.toLocaleDateString()
+    );
+
+
+    setText(
+        "certTime",
+        end.toLocaleTimeString()
+    );
+
+
+    setText(
+        "certElapsed",
+        formatDurationLong(
+            elapsed
+        )
+    );
+
+
+    setText(
+        "certTotalChecks",
+        totalChecks
+    );
+
+
+    setText(
+        "certCode",
+        state.completionCode
+    );
+
+
+    setText(
+        "certP1Checks",
+        state.p1Checks
+    );
+
+
+    setText(
+        "certP2Checks",
+        state.p2Checks
+    );
+
+}
+
+
+function populateEvidenceReport() {
+
+    const container =
+        document.getElementById(
+            "reportEvidence"
+        );
+
+
+    container.innerHTML =
+        "";
+
+
+    const grid =
+        document.createElement(
+            "div"
+        );
+
+
+    grid.className =
+        "evidence-grid";
+
+
+    state.generated
+        .renderedEvidence
+        .forEach(
+
+            function (
+                item
+            ) {
+
+                const card =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                card.className =
+                    "evidence-card";
+
+
+                card.innerHTML =
+
+                    "<h3>"
+
+                    +
+
+                    item.title
+
+                    +
+
+                    "</h3>"
+
+                    +
+
+                    item.html;
+
+
+                grid.appendChild(
+                    card
+                );
+
+            }
+
+        );
+
+
+    container.appendChild(
+        grid
+    );
+
+}
+
+
+function populateBoardReport(
+    boardId,
+    reportId,
+    altText
+) {
+
+    const container =
+        document.getElementById(
+            reportId
+        );
+
+
+    container.innerHTML =
+        "";
+
+
+    const imageData =
+        state.boardImages[
+            boardId
+        ];
+
+
+    if (
+        !imageData
+    ) {
+
+        const message =
+            document.createElement(
+                "p"
+            );
+
+
+        message.className =
+            "no-board";
+
+
+        message.textContent =
+            "No whiteboard work was recorded.";
+
+
+        container.appendChild(
+            message
+        );
+
+
+        return;
+
+    }
+
+
+    const image =
+        document.createElement(
+            "img"
+        );
+
+
+    image.src =
+        imageData;
+
+
+    image.alt =
+        altText;
+
+
+    container.appendChild(
+        image
+    );
+
+}
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+function returnToAssignment() {
+
+    summaryPanel
+        .classList
+        .add(
+            "hidden"
+        );
+
+
+    problemOnePanel
+        .scrollIntoView({
+
+            behavior:
+                "smooth"
+
+        });
+
+}
+
+
+function startNewStudent() {
+
+    const confirmed =
+        window.confirm(
+
+            "Return to the blank name screen? The current student's saved work will remain available under that student's name."
+
+        );
+
+
+    if (
+        !confirmed
+    ) {
+
+        return;
+
+    }
+
+
+    stopTimer();
+
+    resetState();
+
+
+    assignmentHeader
+        .classList
+        .add(
+            "hidden"
+        );
+
+
+    problemOnePanel
+        .classList
+        .add(
+            "hidden"
+        );
+
+
+    problemTwoPanel
+        .classList
+        .add(
+            "hidden"
+        );
+
+
+    summaryPanel
+        .classList
+        .add(
+            "hidden"
+        );
+
+
+    welcomePanel
+        .classList
+        .remove(
+            "hidden"
+        );
+
+
+    firstNameInput.value =
+        "";
+
+
+    lastNameInput.value =
+        "";
+
+
+    welcomePanel
+        .scrollIntoView({
+
+            behavior:
+                "smooth"
+
+        });
+
+}
+
+
+function finishAndClearSavedWork() {
+
+    const confirmed =
+        window.confirm(
+
+            "Have you already saved the response report as a PDF? This will permanently clear this student's saved work from this browser."
+
+        );
+
+
+    if (
+        !confirmed
+    ) {
+
+        return;
+
+    }
+
+
+    if (
+        state.storageKey
+    ) {
+
+        localStorage.removeItem(
+            state.storageKey
+        );
+
+    }
+
+
+    stopTimer();
+
+    resetState();
+
+
+    assignmentHeader
+        .classList
+        .add(
+            "hidden"
+        );
+
+
+    problemOnePanel
+        .classList
+        .add(
+            "hidden"
+        );
+
+
+    problemTwoPanel
+        .classList
+        .add(
+            "hidden"
+        );
+
+
+    summaryPanel
+        .classList
+        .add(
+            "hidden"
+        );
+
+
+    welcomePanel
+        .classList
+        .remove(
+            "hidden"
+        );
+
+
+    firstNameInput.value =
+        "";
+
+
+    lastNameInput.value =
+        "";
+
+
+    welcomeFeedback.className =
+        "feedback correct";
+
+
+    welcomeFeedback.innerHTML =
+
+        "<strong>Saved work cleared.</strong> "
+
+        +
+
+        "The next student may enter a new name.";
+
+
+    welcomePanel
+        .scrollIntoView({
+
+            behavior:
+                "smooth"
+
+        });
+
+}
+
+
+function resetState() {
+
+    state.firstName =
+        "";
+
+
+    state.lastName =
+        "";
+
+
+    state.fullName =
+        "";
+
+
+    state.seed =
+        0;
+
+
+    state.assignmentId =
+        "";
+
+
+    state.storageKey =
+        "";
+
+
+    state.generated =
+        null;
+
+
+    state.problemOneComplete =
+        false;
+
+
+    state.problemTwoComplete =
+        false;
+
+
+    state.selectedInverseIndex =
+        null;
+
+
+    state.selectedFaultyIndex =
+        null;
+
+
+    state.selectedCorrectionIndex =
+        null;
+
+
+    state.p1Checks =
+        0;
+
+
+    state.p2Checks =
+        0;
+
+
+    state.autoScore =
+        0;
+
+
+    state.startedAt =
+        null;
+
+
+    state.completedAt =
+        null;
+
+
+    state.completionCode =
+        "";
+
+
+    state.boardImages = {
+
+        boardP1:
+            "",
+
+        boardP2:
+            ""
+
+    };
+
+
+    stepOneInput.value =
+        "";
+
+
+    stepTwoInput.value =
+        "";
+
+
+    valueCheckInput.value =
+        "";
+
+
+    problemOneExplanation.value =
+        "";
+
+
+    problemTwoExplanation.value =
+        "";
+
+
+    clearFeedback(
+        problemOneFeedback
+    );
+
+
+    clearFeedback(
+        problemTwoFeedback
+    );
+
+}
+
+
+function stopTimer() {
+
+    if (
+        timerInterval
+    ) {
+
+        clearInterval(
+            timerInterval
+        );
+
+
+        timerInterval =
+            null;
+
+    }
+
+}
+
+
+/* =========================================================
+   HELPERS
+========================================================= */
+
+function clearFeedback(
+    element
+) {
+
+    element.className =
+        "feedback";
+
+
+    element.innerHTML =
+        "";
+
+}
+
+
+function escapeHtml(
+    text
+) {
+
+    return String(
+        text
+    )
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+        .replace(
+            /</g,
+            "&lt;"
+        )
+        .replace(
+            />/g,
+            "&gt;"
+        )
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+}
+
+
+function setText(
+    id,
+    value
+) {
+
+    document.getElementById(
+        id
+    ).textContent =
+        String(
+            value ?? ""
+        );
+
+}
+
+
+function formatDateTime(
+    date
+) {
+
+    return (
+
+        date.toLocaleDateString()
+
+        +
+
+        " "
+
+        +
+
+        date.toLocaleTimeString()
+
+    );
+
+}
+
+
+function makeCompletionCode() {
+
+    return (
+
+        "U4W3-"
+
+        +
+
+        Math.random()
+            .toString(
+                36
+            )
+            .substring(
+                2,
+                7
+            )
+            .toUpperCase()
+
+    );
+
+}
+
+
+/* =========================================================
+   AUTOSAVE INPUTS
+========================================================= */
+
+[
+    stepOneInput,
+    stepTwoInput,
+    valueCheckInput,
+    problemOneExplanation,
+    problemTwoExplanation
+].forEach(
+
+    function (
+        element
+    ) {
+
+        element.addEventListener(
+
+            "input",
+
+            saveProgress
+
+        );
+
+    }
+
+);
+
+
+/* =========================================================
+   EVENTS
+========================================================= */
+
+startBtn.addEventListener(
+
+    "click",
+
+    startAssignment
+
+);
+
+
+checkProblemOneBtn.addEventListener(
+
+    "click",
+
+    checkProblemOne
+
+);
+
+
+checkProblemTwoBtn.addEventListener(
+
+    "click",
+
+    checkProblemTwo
+
+);
+
+
+newStudentTopBtn.addEventListener(
+
+    "click",
+
+    startNewStudent
+
+);
+
+
+returnBtn.addEventListener(
+
+    "click",
+
+    returnToAssignment
+
+);
+
+
+finishClearBtn.addEventListener(
+
+    "click",
+
+    finishAndClearSavedWork
+
+);
+
+
+printBtn.addEventListener(
+
+    "click",
+
+    function () {
+
+        buildSummary();
+
+        window.print();
+
+    }
+
+);
+
+
+firstNameInput.addEventListener(
+
+    "keydown",
+
+    function (
+        event
+    ) {
+
+        if (
+            event.key ===
+            "Enter"
+        ) {
+
+            lastNameInput.focus();
+
+        }
+
+    }
+
+);
+
+
+lastNameInput.addEventListener(
+
+    "keydown",
+
+    function (
+        event
+    ) {
+
+        if (
+            event.key ===
+            "Enter"
+        ) {
+
+            startAssignment();
+
+        }
+
+    }
+
+);
+
+
+/* =========================================================
+   WHITEBOARD RESIZE
+========================================================= */
+
+window.addEventListener(
+
+    "resize",
+
+    debounce(
+
+        function () {
+
+            Object.keys(
+                boards
+            ).forEach(
+
+                function (
+                    boardId
+                ) {
+
+                    resizeBoard(
+                        boardId
+                    );
+
+                }
+
+            );
+
+        },
+
+        300
+
+    )
+
+);
+
+
+function debounce(
+    callback,
+    delay
+) {
+
+    let timer;
+
+
+    return function () {
+
+        clearTimeout(
+            timer
+        );
+
+
+        timer =
+            setTimeout(
+
+                callback,
+
+                delay
+
+            );
+
+    };
+
+}
+
+
+/*
+    IMPORTANT SHARED-DEVICE BEHAVIOR
+
+    No saved student assignment is loaded here.
+
+    The page always opens at the blank name-entry screen.
+
+    Saved work is checked and restored only after a student
+    enters the matching first and last name and selects
+    Generate My Assignment.
+*/
+
+</script>
+
+
 </body>
+
 </html>
